@@ -6,7 +6,7 @@
     "cover": "/assets/covers/the-puca.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "IT CANNOT LIE. BUT IT KNOWS THE QUESTION ELI REFUSES TO ASK.",
@@ -20,20 +20,15 @@
     "status": "published",
     "kindle": "https://www.amazon.com/dp/B0GX26FQKM",
     "paperback": "https://www.amazon.com/dp/B0GX99BY8F",
-    "source_art": "book01/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1668,
-      38,
-      3186,
-      2381
-    ],
+    "source_art": "book01/images-print/cover-front.png",
     "source_copy": "book01/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#ecad52",
-    "source_art_sha256": "b0b1c1b8c4b8ea14628922fe93e4017f7ba456fdd1d71519c059b8a65927aeae",
+    "source_art_sha256": "be6cdde57959717255d9c603969f46767a60e14fe494ad260a3391fd667d27a8",
     "artwork": "/assets/scenes/the-puca.webp",
     "artwork_thumb": "/assets/scenes/the-puca-thumb.webp",
-    "source_scene": "book01/images-print/background-dark-folklore-master.png"
+    "source_scene": "book01/images-print/background-dark-folklore-master.png",
+    "publication_verified_on": "2026-11-30"
   },
   {
     "number": 2,
@@ -42,7 +37,7 @@
     "cover": "/assets/covers/the-sluagh.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE DEAD ARE RIDING THE WEST WIND. THEY KNOW WHICH VOICES WILL OPEN THE DOOR.",
@@ -56,20 +51,15 @@
     "status": "published",
     "kindle": "https://www.amazon.com/dp/B0GX32J129",
     "paperback": "https://www.amazon.com/dp/B0GXRDKVKZ",
-    "source_art": "book02/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1659,
-      38,
-      3177,
-      2381
-    ],
+    "source_art": "book02/images-print/cover-front.png",
     "source_copy": "book02/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#b0d3db",
-    "source_art_sha256": "84065d936d1c19810d027fda151a27d8616aba2b537b33db566cdc4981ab67db",
+    "source_art_sha256": "9813d1a0a2d3cac6d5b76732f922e50c7dfc5fabca3edbb3171aced41a335ecf",
     "artwork": "/assets/scenes/the-sluagh.webp",
     "artwork_thumb": "/assets/scenes/the-sluagh-thumb.webp",
-    "source_scene": "book02/images-print/background-dark-folklore-master.png"
+    "source_scene": "book02/images-print/background-dark-folklore-master.png",
+    "publication_verified_on": "2026-11-30"
   },
   {
     "number": 3,
@@ -78,7 +68,7 @@
     "cover": "/assets/covers/the-each-uisge.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "A DROWNED FATHER. A BOY WHO KNOWS WHERE. A HORSE THAT WALKS ON WATER.",
@@ -92,20 +82,15 @@
     "status": "published",
     "kindle": "https://www.amazon.com/dp/B0GXPRNX8H",
     "paperback": "https://www.amazon.com/dp/B0GXRF82H8",
-    "source_art": "book03/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1674,
-      38,
-      3192,
-      2381
-    ],
+    "source_art": "book03/images-print/cover-front.png",
     "source_copy": "book03/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#83d2ca",
-    "source_art_sha256": "cdda402b1fbe0d4c900b19684aadfa33a6c02b9bc2d973b853353da3436e0408",
+    "source_art_sha256": "97215c42f070fd8ca81717dc9195e0aa3f26eca8f8ea336e0a254baf8c7bad64",
     "artwork": "/assets/scenes/the-each-uisge.webp",
     "artwork_thumb": "/assets/scenes/the-each-uisge-thumb.webp",
-    "source_scene": "book03/images-print/background-dark-folklore-master.png"
+    "source_scene": "book03/images-print/background-dark-folklore-master.png",
+    "publication_verified_on": "2026-11-30"
   },
   {
     "number": 4,
@@ -114,7 +99,7 @@
     "cover": "/assets/covers/the-dullahan.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "A RIDER SPEAKS ONE NAME. A GIRL RUNS OUT OF SIGHT.",
@@ -128,17 +113,11 @@
     "status": "review",
     "kindle": null,
     "paperback": null,
-    "source_art": "book04/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1669,
-      38,
-      3187,
-      2381
-    ],
+    "source_art": "book04/images-print/cover-front.png",
     "source_copy": "book04/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#ea8474",
-    "source_art_sha256": "d8ca660a33d268041982ab3fcca29fec1d56cf66f97f685b5e4f68825c88a1ea",
+    "source_art_sha256": "5549c34a58945f5bcd1491d3248f6e66c9478e1a4473468b628976153b396674",
     "artwork": "/assets/scenes/the-dullahan.webp",
     "artwork_thumb": "/assets/scenes/the-dullahan-thumb.webp",
     "source_scene": "book04/images-print/background-dark-folklore-master.png"
@@ -150,7 +129,7 @@
     "cover": "/assets/covers/the-leanan-sidhe.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "ONE PERFECT LINE. ONE HUNGRY MUSE. ONE LIFE SHE CANNOT SPEND.",
@@ -164,17 +143,11 @@
     "status": "writing",
     "kindle": null,
     "paperback": null,
-    "source_art": "book05/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1665,
-      38,
-      3183,
-      2381
-    ],
+    "source_art": "book05/images-print/cover-front.png",
     "source_copy": "book05/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#d99b9b",
-    "source_art_sha256": "28b4fb1bf9cc40c1b22070b9a31f1f41dcdc425c3b78e1d6b2bd1838509fca2c",
+    "source_art_sha256": "3b8fc340e8a6e7d573ffda5548456abb537bc52549b553d9c3f9851f3f5940e7",
     "artwork": "/assets/scenes/the-leanan-sidhe.webp",
     "artwork_thumb": "/assets/scenes/the-leanan-sidhe-thumb.webp",
     "source_scene": "book05/images-print/background-dark-folklore-master.png"
@@ -186,7 +159,7 @@
     "cover": "/assets/covers/the-changeling.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "HER MOTHER KNOWS EVERY FACT. SHE CAN NO LONGER SEE THE GIRL.",
@@ -200,17 +173,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book06/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1663,
-      38,
-      3181,
-      2381
-    ],
+    "source_art": "book06/images-print/cover-front.png",
     "source_copy": "book06/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#b1c987",
-    "source_art_sha256": "38c332c693e24163e552e3b80d1408a4e0f8ec1f894f652f6b928474d603d58a",
+    "source_art_sha256": "c9ff0325f928ec21e25e84ac209a0a7278bf01b4b5411fb64d0f73e75e14a6cc",
     "artwork": "/assets/scenes/the-changeling.webp",
     "artwork_thumb": "/assets/scenes/the-changeling-thumb.webp",
     "source_scene": "book06/images-print/background-dark-folklore-master.png"
@@ -222,7 +189,7 @@
     "cover": "/assets/covers/the-selkie.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "HER MOTHER'S SKIN WAS STOLEN. NOW THE SEA WANTS HER BACK.",
@@ -236,17 +203,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book07/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1635,
-      38,
-      3153,
-      2381
-    ],
+    "source_art": "book07/images-print/cover-front.png",
     "source_copy": "book07/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#95ceb8",
-    "source_art_sha256": "61174a061b86aad11998e7014e0c2ecbbc960df58ad27cf63a8b48d814cc029a",
+    "source_art_sha256": "986acbaf014488ecf09ca820f86a4e177fe76d94b079a42e76231e794e3b3efe",
     "artwork": "/assets/scenes/the-selkie.webp",
     "artwork_thumb": "/assets/scenes/the-selkie-thumb.webp",
     "source_scene": "book07/images-print/background-dark-folklore-master.png"
@@ -258,7 +219,7 @@
     "cover": "/assets/covers/the-redcap.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE FORT ERASED THE DEAD. THE GUARDHOUSE REMEMBERED.",
@@ -272,17 +233,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book08/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1643,
-      38,
-      3161,
-      2381
-    ],
+    "source_art": "book08/images-print/cover-front.png",
     "source_copy": "book08/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#ee947a",
-    "source_art_sha256": "7ad9501dc2fa391085d8dcc92aace271619463733c80176dd5764042ab634ff0",
+    "source_art_sha256": "2714069dc400de5d5e067f81c19eb8e526536bc67a65e21e620c8181c5cb786b",
     "artwork": "/assets/scenes/the-redcap.webp",
     "artwork_thumb": "/assets/scenes/the-redcap-thumb.webp",
     "source_scene": "book08/images-print/background-dark-folklore-master.png"
@@ -294,7 +249,7 @@
     "cover": "/assets/covers/the-nuckelavee.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE PLANT POISONED THE BAYOU. SOMETHING IN THE WATER LEARNED TO WALK.",
@@ -308,17 +263,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book09/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1630,
-      38,
-      3148,
-      2381
-    ],
+    "source_art": "book09/images-print/cover-front.png",
     "source_copy": "book09/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#d5de7d",
-    "source_art_sha256": "828f602ea81c224523ccbee9930f047bd4e5699fe6853429e030627deb8e105e",
+    "source_art_sha256": "4419dda406c2f7475380714e1defd52bc9aabe3aa5fa5329133a0e284c18591b",
     "artwork": "/assets/scenes/the-nuckelavee.webp",
     "artwork_thumb": "/assets/scenes/the-nuckelavee-thumb.webp",
     "source_scene": "book09/images-print/background-dark-folklore-master.png"
@@ -330,7 +279,7 @@
     "cover": "/assets/covers/the-fetch.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE LAKE CHANGED. THE REFLECTIONS KNOW WHO HASN'T.",
@@ -344,17 +293,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book10/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1633,
-      38,
-      3151,
-      2381
-    ],
+    "source_art": "book10/images-print/cover-front.png",
     "source_copy": "book10/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#eca85b",
-    "source_art_sha256": "61c0a7f6bb7c4bd19abe7ca5a9056d7aa309ea696fac74550cd4a8c9efbb3e04",
+    "source_art_sha256": "dc8a9db88aef3d4696b3da71ded3cc6e66f77c5d1f7197a3bf2ed9c0fb0c91c5",
     "artwork": "/assets/scenes/the-fetch.webp",
     "artwork_thumb": "/assets/scenes/the-fetch-thumb.webp",
     "source_scene": "book10/images-print/background-dark-folklore-master.png"
@@ -366,7 +309,7 @@
     "cover": "/assets/covers/the-will-o-the-wisp.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE LIGHT GOES WHERE THE SEARCHERS DIDN'T. IT NEVER PROMISED A WAY BACK.",
@@ -380,17 +323,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book11/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1626,
-      38,
-      3144,
-      2381
-    ],
+    "source_art": "book11/images-print/cover-front.png",
     "source_copy": "book11/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#ddd86f",
-    "source_art_sha256": "d4ef19ada2ca7761ac565ff2b093de3b2ebf30359a36fedfa8da77598e27d26a",
+    "source_art_sha256": "a07f3962c4cc391ebc42601a57e1a41b35c98afc83796d33bcf39edf5ea74df3",
     "artwork": "/assets/scenes/the-will-o-the-wisp.webp",
     "artwork_thumb": "/assets/scenes/the-will-o-the-wisp-thumb.webp",
     "source_scene": "book11/images-print/background-dark-folklore-master.png"
@@ -402,7 +339,7 @@
     "cover": "/assets/covers/the-bean-nighe.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "SHE WASHES THE CLOTHES OF THE DEAD. THIS TIME, THE JACKET BELONGS TO ROWAN'S SISTER.",
@@ -416,17 +353,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book12/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1639,
-      38,
-      3157,
-      2381
-    ],
+    "source_art": "book12/images-print/cover-front.png",
     "source_copy": "book12/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#ebc768",
-    "source_art_sha256": "82467e254e973b6133e2f03ec8f3572b3c821976663819b14d90d539c2775468",
+    "source_art_sha256": "0cebb4817b9dee87f6570943ed7e6b0a20ecb6c4e55087e6164c51e9bab73905",
     "artwork": "/assets/scenes/the-bean-nighe.webp",
     "artwork_thumb": "/assets/scenes/the-bean-nighe-thumb.webp",
     "source_scene": "book12/images-print/background-dark-folklore-master.png"
@@ -438,7 +369,7 @@
     "cover": "/assets/covers/the-boggart.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "EVERY OLD HOUSE NEEDS CARE. THIS ONE NOTICES WHEN IT IS LEFT ALONE.",
@@ -452,17 +383,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book13/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1620,
-      38,
-      3138,
-      2381
-    ],
+    "source_art": "book13/images-print/cover-front.png",
     "source_copy": "book13/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#e8aa6d",
-    "source_art_sha256": "1b92d34ac2bf545cc600a0684ef6527fc52b7af6f10a1d709a9d5f251027a7d1",
+    "source_art_sha256": "b3292b65ee4b43a61963dcd939725594effa2233248df27d4805c9a027bb7401",
     "artwork": "/assets/scenes/the-boggart.webp",
     "artwork_thumb": "/assets/scenes/the-boggart-thumb.webp",
     "source_scene": "book13/images-print/background-dark-folklore-master.png"
@@ -474,7 +399,7 @@
     "cover": "/assets/covers/the-brownie.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE HELP WORKS AFTER DARK. COUNTING ITS VALUE COULD MAKE IT VANISH.",
@@ -488,17 +413,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book14/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1627,
-      38,
-      3145,
-      2381
-    ],
+    "source_art": "book14/images-print/cover-front.png",
     "source_copy": "book14/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#9bcbdb",
-    "source_art_sha256": "86cfb66a508d2ae990ca73a04a166823b56ab0a2d4c97993acc76b7c727e044a",
+    "source_art_sha256": "99f23ca3b552b837268c17e1a313bc9f1f3475ec4b77e250ba13bdbd3367403a",
     "artwork": "/assets/scenes/the-brownie.webp",
     "artwork_thumb": "/assets/scenes/the-brownie-thumb.webp",
     "source_scene": "book14/images-print/background-dark-folklore-master.png"
@@ -510,7 +429,7 @@
     "cover": "/assets/covers/the-baobhan-sith.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "NO ONE SEES HER ENTER. ONE TOUCH IS ENOUGH.",
@@ -524,17 +443,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book15/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1643,
-      38,
-      3161,
-      2381
-    ],
+    "source_art": "book15/images-print/cover-front.png",
     "source_copy": "book15/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#9dce9d",
-    "source_art_sha256": "86ffef2d6c59b2ffbcb7e2351ab38de90da17afb4c9959f826138d17834bf9e7",
+    "source_art_sha256": "180128d2be1de6a920c23ad8980ea8b1b6b1001305fc1d026046825778e04846",
     "artwork": "/assets/scenes/the-baobhan-sith.webp",
     "artwork_thumb": "/assets/scenes/the-baobhan-sith-thumb.webp",
     "source_scene": "book15/images-print/background-dark-folklore-master.png"
@@ -546,7 +459,7 @@
     "cover": "/assets/covers/the-alp-luachra.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE WATER MADE EVERY DISH BETTER. IT WAS EATING THE CHEF ALIVE.",
@@ -560,17 +473,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book16/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1640,
-      38,
-      3158,
-      2381
-    ],
+    "source_art": "book16/images-print/cover-front.png",
     "source_copy": "book16/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#85cdcc",
-    "source_art_sha256": "758b5aa55dd5ab59ea71539585dd835096f28143d45bfd22900b0c14a7eccfd9",
+    "source_art_sha256": "95268913a3b91de64eeb14835960ee1c4769d0d775c07b7680ec009755fe36fd",
     "artwork": "/assets/scenes/the-alp-luachra.webp",
     "artwork_thumb": "/assets/scenes/the-alp-luachra-thumb.webp",
     "source_scene": "book16/images-print/background-dark-folklore-master.png"
@@ -582,7 +489,7 @@
     "cover": "/assets/covers/the-knocker.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE MINE CLOSED SIXTY YEARS AGO. THE WORK BELOW NEVER DID.",
@@ -596,17 +503,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book17/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1642,
-      38,
-      3160,
-      2381
-    ],
+    "source_art": "book17/images-print/cover-front.png",
     "source_copy": "book17/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#e3b168",
-    "source_art_sha256": "03ed429b54e743edbaf55588094bb40864d4927b6388472f74fab0d5f5b96243",
+    "source_art_sha256": "781b00d32c598312da4f4bb79e11e6b670cc83174c8db8ddd2c38689c2a5e88d",
     "artwork": "/assets/scenes/the-knocker.webp",
     "artwork_thumb": "/assets/scenes/the-knocker-thumb.webp",
     "source_scene": "book17/images-print/background-dark-folklore-master.png"
@@ -618,7 +519,7 @@
     "cover": "/assets/covers/the-far-darrig.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE LAUGHTER STARTS WHEN HE SHOULD STOP.",
@@ -632,17 +533,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book18/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1640,
-      38,
-      3158,
-      2381
-    ],
+    "source_art": "book18/images-print/cover-front.png",
     "source_copy": "book18/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#ec9768",
-    "source_art_sha256": "e70877ef061d214e6ea3558f968e7fcc85a598c70ad6a110d79c3ffd65c44f46",
+    "source_art_sha256": "75005cf31c2cc14f51ca683014abc3adce32520208a837b033a9c7c2ad7b49e0",
     "artwork": "/assets/scenes/the-far-darrig.webp",
     "artwork_thumb": "/assets/scenes/the-far-darrig-thumb.webp",
     "source_scene": "book18/images-print/background-dark-folklore-master.png"
@@ -654,7 +549,7 @@
     "cover": "/assets/covers/the-kelpie.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE RIVER TOOK HER FATHER. NOW IT HAS SENT A HORSE.",
@@ -668,17 +563,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book19/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1636,
-      38,
-      3154,
-      2381
-    ],
+    "source_art": "book19/images-print/cover-front.png",
     "source_copy": "book19/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#95d3e4",
-    "source_art_sha256": "9a35557ff1efcbde0b280558c249b8e44f1df122dc51c5c0e7ed70c3d88881b8",
+    "source_art_sha256": "d676fd9d6c68a6d8e3f8d76801ab6d81a0ff460747fba7988c53288f85da7b60",
     "artwork": "/assets/scenes/the-kelpie.webp",
     "artwork_thumb": "/assets/scenes/the-kelpie-thumb.webp",
     "source_scene": "book19/images-print/background-dark-folklore-master.png"
@@ -690,7 +579,7 @@
     "cover": "/assets/covers/the-glaistig.webp",
     "size": [
       900,
-      1389
+      1440
     ],
     "copy": {
       "FRONT TAGLINE": "THE FARM HAS A GUARDIAN. IT NO LONGER KNOWS WHO BELONGS.",
@@ -704,17 +593,11 @@
     "status": "forthcoming",
     "kindle": null,
     "paperback": null,
-    "source_art": "book20/images-print/cover-print-ready-no-barcode.png",
-    "source_crop": [
-      1643,
-      38,
-      3161,
-      2381
-    ],
+    "source_art": "book20/images-print/cover-front.png",
     "source_copy": "book20/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#9dd197",
-    "source_art_sha256": "8a458812ac94ffb292ce5f29f5480d98c639863d4108f01f56f7f47e8eda8f7e",
+    "source_art_sha256": "2b5e55fd653c6f0ca7105de47ea44b61600eeaf6e010f52a36810fb2ba23debd",
     "artwork": "/assets/scenes/the-glaistig.webp",
     "artwork_thumb": "/assets/scenes/the-glaistig-thumb.webp",
     "source_scene": "book20/images-print/background-dark-folklore-master.png"

@@ -5,6 +5,7 @@ Optional --source C:/SEERFAIRIES refreshes Dark Folklore covers, scenes and jack
 from pathlib import Path
 from urllib.parse import quote
 import argparse,hashlib,html,json,re,xml.etree.ElementTree as ET
+from datetime import date
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--source',type=Path)
@@ -13,6 +14,9 @@ args=parser.parse_args()
 if args.book and not args.source:parser.error('--book requires --source')
 config=json.loads((ROOT/'data/site.json').read_text(encoding='utf-8'))
 books=json.loads((ROOT/'data/books.json').read_text(encoding='utf-8'))
+publication=json.loads((ROOT/'docs/amazon-editions.json').read_text(encoding='utf-8'))
+verified=date.fromisoformat(publication['verified'])
+verified_label=f'{verified:%B} {verified.day}, {verified.year}'
 e=lambda text:html.escape(str(text),quote=True)
 def save(path,text):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -94,7 +98,7 @@ home+='<section class="section"><div class="shell">'+development_note()+'</div><
 home+='''<section class="section section-white"><div class="shell note-layout"><div><p class="eyebrow">A note from the author</p><blockquote>“I write the kind of books I enjoy — full of wonder, big questions, and just enough answers to keep the pages turning.”</blockquote><p class="signature">B. Carter</p></div><div><h2>Leave the<br>hall light on.</h2><p>A little curiosity. A little unease. And always another story waiting beyond the familiar.</p><a class="text-link" href="/about/">About the author →</a></div></div></section>'''
 page('/','Dark folklore by B. Carter','Explore Seer Fairies: standalone dark folklore mysteries by B. Carter. Ancient fae, forgotten bargains, and a complete case in every book.',home,'home')
 
-catalog=hero('Choose your way in.','Published Seer Fairies books','Browse published editions. Every book follows a complete case, with no required reading order. More books are in development.')
+catalog=hero('Choose your way in.','Published Seer Fairies books',f'{len(available)} published books, available in Kindle and paperback. Every book follows a complete case, with no required reading order. More books are in development.')
 catalog+='<section class="section"><div class="shell"><div class="catalog-grid">'+''.join(card(b,True) for b in available)+'</div>'+development_note()+'</div></section>'
 page('/books/','Books','Browse published Seer Fairies books, find Kindle and paperback editions, and follow news of more books in development.',catalog,'books')
 
@@ -120,7 +124,8 @@ about+='''<section class="section"><div class="shell about-grid"><article class=
 page('/about/','About','Meet B. Carter and discover Seer Fairies, standalone dark folklore mysteries published by Seer Press.',about,'about')
 
 news=hero('From the edge of the woods.','Seer Fairies · News','Publication updates, new case files, and more to discover.')
-news+='<section class="section"><div class="shell"><article class="news-entry"><p class="news-date"><time datetime="2026-10-26">October 26, 2026</time> · Work in progress</p><h2>Next in the case files.</h2><div class="news-progress">'
+news+=f'<section class="section"><div class="shell"><article class="news-entry"><p class="news-date"><time datetime="{publication["verified"]}">{verified_label}</time> · Publication check</p><h2>{len(available)} cases. Kindle and paperback.</h2><p class="lede">'+e(', '.join(b['title'] for b in available))+' are available in both formats.</p><p>The Amazon series listings confirm three Kindle editions and three paperbacks. The covers and illustrations have been refreshed throughout the collection. More case files are in development.</p><div class="actions">'+''.join(f'<a class="btn btn-outline" href="{e(url)}" target="_blank" rel="noopener">Amazon {label} series</a>' for label,url in [('Kindle',publication['series_links']['kindle']),('paperback',publication['series_links']['paperback'])])+'</div></article>'
+news+='<article class="news-entry"><p class="news-date"><time datetime="2026-10-26">October 26, 2026</time> · Work in progress</p><h2>Next in the case files.</h2><div class="news-progress">'
 for b in books:
     if b['number'] in (4,5):
         news+=f'<section class="progress-card" aria-labelledby="progress-{b["number"]}"><p class="eyebrow">Book {b["number"]:02}</p><h3 id="progress-{b["number"]}">{e(b["title"])}</h3>{status(b)}</section>'

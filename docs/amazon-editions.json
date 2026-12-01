@@ -1,23 +1,40 @@
 {
-  "verified": "2026-10-22",
-  "method": "Followed the Amazon series listing and opened each Kindle and paperback edition; all six had purchase controls. No purchase performed.",
-  "series_url": "https://www.amazon.com/dp/B0HK8XV1RP?binding=paperback&ref=dbs_dp_rwt_sb_pc_tpbk",
+  "verified": "2026-11-30",
+  "method": "Checked both supplied Amazon series views in the browser. The Kindle view lists three titles, each with a Buy now button. The selected paperback view lists the same three titles, each with an Add to cart button. No purchase performed.",
+  "series_url": "https://www.amazon.com/dp/B0HK8XV1RP?binding=paperback",
   "books": [
     {
       "title": "The Púca",
       "kindle": "https://www.amazon.com/dp/B0GX26FQKM",
-      "paperback": "https://www.amazon.com/dp/B0GX99BY8F"
+      "paperback": "https://www.amazon.com/dp/B0GX99BY8F",
+      "number": 1,
+      "slug": "the-puca",
+      "status": "published"
     },
     {
       "title": "The Sluagh",
       "kindle": "https://www.amazon.com/dp/B0GX32J129",
-      "paperback": "https://www.amazon.com/dp/B0GXRDKVKZ"
+      "paperback": "https://www.amazon.com/dp/B0GXRDKVKZ",
+      "number": 2,
+      "slug": "the-sluagh",
+      "status": "published"
     },
     {
       "title": "The Each-Uisge",
       "kindle": "https://www.amazon.com/dp/B0GXPRNX8H",
-      "paperback": "https://www.amazon.com/dp/B0GXRF82H8"
+      "paperback": "https://www.amazon.com/dp/B0GXRF82H8",
+      "number": 3,
+      "slug": "the-each-uisge",
+      "status": "published"
     }
   ],
-  "note": "Other titles are forthcoming. ISBN registration alone is not publication verification."
+  "note": "Only The Púca, The Sluagh, and The Each-Uisge appear in the supplied Amazon listings. Their six edition links are unchanged. Other titles remain in development; Book 4 review and Book 5 writing statuses are retained from the author. Finished artwork and ISBN registration alone are not publication verification.",
+  "series_links": {
+    "kindle": "https://www.amazon.com/dp/B0HK8XV1RP?binding=kindle_edition",
+    "paperback": "https://www.amazon.com/dp/B0HK8XV1RP?binding=paperback"
+  },
+  "edition_counts": {
+    "kindle": 3,
+    "paperback": 3
+  }
 }

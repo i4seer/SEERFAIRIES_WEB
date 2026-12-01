@@ -1,4 +1,4 @@
-"""Keep navigation between i4Seer and its six collection websites consistent.
+"""Keep navigation between i4Seer and its collection websites consistent.
 
 This edits local generated HTML only. It never deploys or changes hosting/DNS.
 """
@@ -24,8 +24,13 @@ def update_family_navigation(root):
     else:
         current = 'publisher'
         collections = json.loads((root / 'data/series.json').read_text(encoding='utf-8'))
+    # Navigation can be refreshed independently of each site's discovery cards.
+    navigation_registry = root / 'data/seer-family.json'
+    if navigation_registry.exists():
+        collections = json.loads(navigation_registry.read_text(encoding='utf-8'))
     names = {'seer-worlds': 'Worlds', 'journey': 'Journey', 'seer-frights': 'Frights',
-             'seer-warns': 'Warns', 'seer-fairies': 'Fairies', 'seer-stories': 'Stories'}
+             'seer-warns': 'Warns', 'seer-fairies': 'Fairies', 'seer-stories': 'Stories',
+             'let-it-in': 'Let It In'}
     escape = lambda value: html.escape(str(value), quote=True)
     links = ''.join('<a href="' + escape(item['website']) + '"' +
                     (' aria-current="true"' if item['slug'] == current else '') +

@@ -16,6 +16,29 @@ def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def refresh_collection_preview(books, book_numbers):
+    """Keep this site's saved series preview aligned with its selected book."""
+    registry = ROOT / 'data/seer-collections.json'
+    if not registry.is_file():
+        return
+    data = json.loads(registry.read_text(encoding='utf-8'))
+    current = next(b for b in data['collections'] if b['slug'] == 'seer-fairies')
+    selected = next((b for b in books if b['title'] == current.get('cover_title')), None)
+    if selected is None or (book_numbers is not None and selected['number'] not in book_numbers):
+        return
+    scene = ROOT / selected['artwork'].lstrip('/')
+    shutil.copyfile(scene, ROOT / current['image'].lstrip('/'))
+    with Image.open(scene) as image:
+        current['width'], current['height'] = image.size
+    if selected['cover'] and current.get('cover'):
+        with Image.open(ROOT / selected['cover'].lstrip('/')) as image:
+            size = (400, round(image.height * 400 / image.width))
+            image.resize(size, Image.Resampling.LANCZOS).save(
+                ROOT / current['cover'].lstrip('/'), quality=90, method=6)
+        current['cover_width'], current['cover_height'] = size
+    registry.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+
 def refresh(source, books, book_numbers=None):
     designs = {b['number']: b for b in json.loads((source / 'cover-concepts/dark-folklore-designs.json').read_text(encoding='utf-8'))}
     covers = ROOT / 'assets/covers'
@@ -34,24 +57,25 @@ def refresh(source, books, book_numbers=None):
         master = directory / 'images-print/background-dark-folklore-master.png'
         if not master.is_file():
             raise FileNotFoundError(master)
-        art = directory / 'images-print/cover-print-ready-no-barcode.png'
+        front_art = directory / 'images-print/cover-front.png'
+        wrap_art = directory / 'images-print/cover-print-ready-no-barcode.png'
         metadata = directory / 'build-metadata.json'
         design = designs[b['number']]
         b['accent'] = '#' + ''.join(f'{v:02x}' for v in design['accent'])
-        if art.is_file() and metadata.is_file():
-            geometry = json.loads(metadata.read_text(encoding='utf-8'))['print']
-            wrap = Image.open(art).convert('RGB')
-            assert wrap.size == (geometry['cover_width_px'], geometry['cover_height_px']), art
-            dpi = geometry['dpi']
-            left = wrap.width - round((geometry['trim_width_in'] + geometry['bleed_in']) * dpi)
-            top = round(geometry['bleed_in'] * dpi)
-            crop = [left, top, left + round(geometry['trim_width_in'] * dpi), top + round(geometry['trim_height_in'] * dpi)]
-            front = wrap.crop(crop)
+        if front_art.is_file() or (wrap_art.is_file() and metadata.is_file()):
+            if front_art.is_file():
+                art = front_art
+                front = Image.open(art).convert('RGB')
+                b.pop('source_crop', None)
+            else:
+                art = wrap_art
+                front, crop = extract_front(art, metadata)
+                b['source_crop'] = crop
             size = [900, round(front.height * 900 / front.width)]
             b['cover'] = f'/assets/covers/{b["slug"]}.webp'
             front.resize(tuple(size), Image.Resampling.LANCZOS).save(ROOT / b['cover'].lstrip('/'), quality=89, method=6)
             front.save(covers / f'{b["slug"]}.jpg', quality=93, optimize=True)
-            b.update(size=size, source_art=art.relative_to(source).as_posix(), source_crop=crop, source_art_sha256=fingerprint(art))
+            b.update(size=size, source_art=art.relative_to(source).as_posix(), source_art_sha256=fingerprint(art))
             cover_kind = 'finished print cover'
         else:
             # New illustrations can be shown before print geometry exists, but
@@ -83,8 +107,9 @@ def refresh(source, books, book_numbers=None):
         b['copy_kind'] = 'approved cover text'
         records.append({'number': b['number'], 'title': b['title'], 'cover_kind': cover_kind, 'source_art': b['source_art'], 'source_art_sha256': b['source_art_sha256'], 'source_scene': b['source_scene'], 'source_scene_sha256': fingerprint(master), 'cover': b['cover'], 'artwork': b['artwork'], 'accent': b['accent']})
         print(f'Synced case {b["number"]:02}: {b["title"]} ({cover_kind})', flush=True)
+    refresh_collection_preview(books, book_numbers)
     if book_numbers is not None:
-        (ROOT / 'data/fairies-artwork.json').write_text(json.dumps({'source': 'SEERFAIRIES', 'books': records}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        (ROOT / 'data/fairies-artwork.json').write_text(json.dumps({'source': 'SEERFAIRIES', 'refreshed_on': '2026-11-30', 'books': records}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         return books
     fonts = ROOT / 'assets/fonts'
     for name in ('AlegreyaSC-Black', 'Charter-Regular', 'Charter-Italic', 'Charter-Bold'):
@@ -102,11 +127,17 @@ def refresh(source, books, book_numbers=None):
         image = Image.open(source / 'assets' / f'{name}.png').convert('RGB')
         image.thumbnail((900, 900), Image.Resampling.LANCZOS)
         image.save(ROOT / 'assets' / f'{name}.webp', quality=90, method=6)
-    (ROOT / 'data/fairies-artwork.json').write_text(json.dumps({'source': 'SEERFAIRIES', 'books': records}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    registry = ROOT / 'data/seer-collections.json'
-    if registry.is_file():
-        data = json.loads(registry.read_text(encoding='utf-8'))
-        current = next(b for b in data['collections'] if b['slug'] == 'seer-fairies')
-        current.update(width=1920, height=1080, alt='An engraved black horse watches an autumn crossroads beneath a gold evening sky, from The Púca cover artwork')
-        registry.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    (ROOT / 'data/fairies-artwork.json').write_text(json.dumps({'source': 'SEERFAIRIES', 'refreshed_on': '2026-11-30', 'books': records}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     return books
+
+
+def extract_front(art, metadata):
+    """Fallback for source books that supply a wrap rather than a front export."""
+    geometry = json.loads(metadata.read_text(encoding='utf-8'))['print']
+    wrap = Image.open(art).convert('RGB')
+    assert wrap.size == (geometry['cover_width_px'], geometry['cover_height_px']), art
+    dpi = geometry['dpi']
+    left = wrap.width - round((geometry['trim_width_in'] + geometry['bleed_in']) * dpi)
+    top = round(geometry['bleed_in'] * dpi)
+    crop = [left, top, left + round(geometry['trim_width_in'] * dpi), top + round(geometry['trim_height_in'] * dpi)]
+    return wrap.crop(crop), crop
