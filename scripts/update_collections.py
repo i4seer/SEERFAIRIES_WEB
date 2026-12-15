@@ -1,104 +1,151 @@
-"""Refresh the shared Seer Press collection feature. Run from this site's scripts folder.
-The local data/seer-collections.json and copied assets are self-contained.
+"""Use the publisher's shared collage instead of copied collection catalogs.
+
+Run locally as scripts/update_collections.py. No network, Git or deployment.
 """
 from pathlib import Path
-import hashlib,html,json,re,xml.etree.ElementTree as ET
+import hashlib
+import html
+import importlib.util
+import json
+import os
+import re
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
 
-ROOT=Path(__file__).resolve().parents[1]
-e=lambda value:html.escape(str(value),quote=True)
-START='<!-- seer-collections:start -->';END='<!-- seer-collections:end -->'
-def write(path,value):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    if not path.exists() or path.read_text(encoding='utf-8')!=value:path.write_text(value,encoding='utf-8',newline='\n')
-def update():
-    config=json.loads((ROOT/'data/seer-collections.json').read_text(encoding='utf-8'))
-    all_sites=config['collections'];current=next(s for s in all_sites if s['slug']==config['current'])
-    others=[s for s in all_sites if s['slug']!=current['slug']]
-    assert len(others)==5 and len({s['website'] for s in others})==5
-    host='https://'+(ROOT/'CNAME').read_text().strip()
-    def version(path):return path+'?v='+hashlib.sha256((ROOT/path.lstrip('/')).read_bytes()).hexdigest()[:12]
-    def cover_thumb(s):
-        if not s.get('cover'):return ''
-        return f'<img class="sc-cover" src="{version(s["cover"])}" width="{s["cover_width"]}" height="{s["cover_height"]}" alt="{e(s["cover_title"])} — {e(s["name"])} cover" loading="lazy" decoding="async">'
-    def cards(full=False):
-        result=[]
-        for s in others:
-            copy=s['description'] if full else s['tagline']
-            result.append(f'<article class="sc-card"><a class="sc-art" href="{s["website"]}"  aria-label="Explore {e(s["name"])}"><img src="{version(s["image"])}" width="{s["width"]}" height="{s["height"]}" alt="{e(s["alt"])}" loading="lazy" decoding="async">{cover_thumb(s)}</a><div class="sc-card-body"><p class="sc-genre">{e(s["category"])}</p><h3 class="sc-title"><a href="{s["website"]}" >{e(s["name"])}</a></h3>'+('<p class="sc-tagline">'+e(s['tagline'])+'</p>' if full else '')+f'<p class="sc-description">{e(copy)}</p>'+('<p class="sc-audience">'+e(s['audience'])+'</p>' if full else '')+f'<a class="sc-explore" href="{s["website"]}"  aria-label="Visit {e(s["name"])} website">Explore collection <span aria-hidden="true">→</span></a></div></article>')
-        return '<div class="sc-grid">'+''.join(result)+'</div>'
-    theme=' sc-theme-'+current['slug']
-    preview=START+f'<section class="seer-discovery sc-preview{theme}" aria-labelledby="sc-discovery-title"><div class="sc-shell"><div class="sc-top"><div><p class="sc-eyebrow">Beyond {e(current["name"])}</p><h2 class="sc-heading" id="sc-discovery-title">More stories from B. Carter</h2></div><a class="sc-all" href="/other-series/">View all other collections →</a></div>'+cards()+'<p class="sc-publisher">Six collections. Many places to begin. <a href="https://i4seer.com/series/" >Explore Seer Press →</a></p></div></section>'+END
-    directory=f'<section class="seer-discovery sc-directory{theme}"><div class="sc-shell"><header class="sc-hero"><p class="sc-eyebrow">The wider Seer Press collection</p><h1 class="sc-page-title">Find your next collection.</h1><p class="sc-intro">You’re exploring {e(current["name"])}. Discover the other five collections by B. Carter, from impossible worlds and folklore to suspense and adventure.</p><a class="sc-all" href="/books/">Back to {e(current["name"])} books →</a></header>'+cards(True)+'<div class="sc-directory-end"><p>All six collections are published by Seer Press.</p><a class="sc-all" href="https://i4seer.com/series/" >Visit the publisher’s full collection directory →</a></div></div></section>'
-    css_tag=f'<link rel="stylesheet" data-seer-collections href="{version("/assets/seer-collections/collections.css")}">'
-    hosts={s['website'].split('/')[2] for s in others}|{'seerjourneys.com'}
-    def old_cross(match):
-        section=match[0]
-        if 'seer-discovery' in section:return section
-        found={s for s in hosts if ('https://'+s+'/') in section}
-        return preview if len(found)>=2 and re.search(r'cross-grid|series-grid|series-card|More stories|other series|kind of strange',section,re.I) else section
-    def footer_links(raw):
-        match=re.search(r'<footer\b.*?</footer>',raw,re.S)
-        if not match:return raw
-        footer=match[0]
-        pattern=r'<div[^>]*>\s*<h([345])[^>]*>(?:Other series|More stories|More Seer|Other collections)</h\1>.*?</div>'
-        def replace(m):
-            heading=m[1]
-            links=''.join(f'<a href="{s["website"]}" >{e(s["name"])} →</a>' for s in others)+'<a href="/other-series/">All other collections →</a>'
-            return f'<div class="sc-footer-links"><h{heading}>Other collections</h{heading}>'+links+'</div>'
-        footer,count=re.subn(pattern,replace,footer,flags=re.S)
-        assert count==1,('Expected one cross-collection footer',ROOT)
-        return raw[:match.start()]+footer+raw[match.end():]
-    def apply(raw,preview_page=False):
-        if current['slug']=='journey':raw=raw.replace('https://seerjourneys.com',host)
-        raw=re.sub(r'<link\b[^>]*data-seer-collections[^>]*>','',raw)
-        raw=raw.replace('</head>',css_tag+'</head>')
-        raw=re.sub(re.escape(START)+r'.*?'+re.escape(END),preview,raw,flags=re.S)
-        main_end=raw.find('</main>')
-        if main_end!=-1:
-            before=raw[:main_end];after=raw[main_end:]
-            before=re.sub(r'<section\b[^>]*>.*?</section>',old_cross,before,flags=re.S)
-            # Collapse a previously duplicated legacy promotion if present.
-            spans=list(re.finditer(re.escape(START)+r'.*?'+re.escape(END),before,re.S))
-            for span in reversed(spans[1:]):before=before[:span.start()]+before[span.end():]
-            if preview_page and START not in before:before+=preview
-            raw=before+after
-        return footer_links(raw)
-    pages=[p for p in ROOT.rglob('*.html') if not any(part.startswith('.') for part in p.relative_to(ROOT).parts)]
-    for p in pages:
-        if p.relative_to(ROOT).as_posix()=='other-series/index.html':continue
-        is_book=len(p.relative_to(ROOT).parts)==3 and p.relative_to(ROOT).parts[0]=='books'
-        write(p,apply(p.read_text(encoding='utf-8'),p==ROOT/'index.html' or is_book))
-    home=(ROOT/'index.html').read_text(encoding='utf-8')
-    prefix=home.split('<main',1)[0];suffix=home.split('</main>',1)[1]
-    prefix=re.sub(r'\saria-current="page"','',prefix).replace('class="active"','class=""')
-    prefix=re.sub(r'<title>.*?</title>',f'<title>Other collections — {e(current["name"])}</title>',prefix,flags=re.S)
-    desc='Explore the other five Seer Press collections by B. Carter: '+', '.join(s['name'] for s in others)+'.'
-    for attribute,value in [('name="description"',desc),('property="og:description"',desc),('property="og:title"','Other collections — '+current['name']),('property="og:url"',host+'/other-series/')]:
-        prefix=re.sub(r'<meta\b[^>]*'+attribute+r'[^>]*>',f'<meta {attribute} content="{e(value)}">',prefix)
-    prefix=re.sub(r'<link\b[^>]*rel="canonical"[^>]*>',f'<link rel="canonical" href="{host}/other-series/">',prefix)
-    # Journey's local CNAME is authoritative for the new page's social-image host.
-    prefix=prefix.replace('https://seerjourneys.com/',host+'/')
-    write(ROOT/'other-series/index.html',prefix+'<main id="main">'+directory+'</main>'+suffix)
-    sitemap=ROOT/'sitemap.xml';namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
+DIRECTORY_URL = 'https://i4seer.com/series/'
+DESKTOP_IMAGE = 'https://i4seer.com/images/series/collections-collage.webp'
+PHONE_IMAGE = 'https://i4seer.com/images/series/collections-collage-mobile.webp'
+START = '<!-- seer-collections:start -->'
+END = '<!-- seer-collections:end -->'
+MARKERS = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
+e = lambda value: html.escape(str(value), quote=True)
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or path.read_text(encoding='utf-8') != value:
+        path.write_text(value, encoding='utf-8', newline='\n')
+
+
+def render_promotion(root, config=None):
+    root = Path(root)
+    config = config or json.loads((root / 'data/seer-discovery.json').read_text(encoding='utf-8'))
+    return START + f'''<section class="seer-discovery sc-collage sc-theme-{e(config['current'])}" aria-labelledby="sc-discovery-title"><div class="sc-shell"><div class="sc-collage-copy"><p class="sc-eyebrow">The Seer Press collection</p><h2 class="sc-heading" id="sc-discovery-title">More stories from B. Carter</h2><p class="sc-intro">Explore the full collection of worlds, adventures, mysteries and darker stories at i4Seer.</p><a class="sc-all" href="{DIRECTORY_URL}">Explore all Seer Press series</a></div><a class="sc-collage-link" href="{DIRECTORY_URL}" aria-label="Explore all Seer Press series"><picture><source media="(max-width:560px)" srcset="{PHONE_IMAGE}"><img src="{DESKTOP_IMAGE}" width="1600" alt="Explore the Seer Press series by B. Carter" loading="lazy" decoding="async"></picture></a></div></section>''' + END
+
+
+def directory_redirect():
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Seer Press series</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="{DIRECTORY_URL}"><meta http-equiv="refresh" content="0;url={DIRECTORY_URL}"></head><body><main><h1>All Seer Press series</h1><p><a href="{DIRECTORY_URL}">Explore the full collection at i4Seer</a></p></main></body></html>\n'''
+
+
+def _footer(raw):
+    match = re.search(r'<footer\b.*?</footer>', raw, re.S)
+    if not match:
+        return raw
+    footer = match[0]
+    group = re.compile(r'<div\b[^>]*>\s*<h([2345])\b[^>]*>\s*(?:Other series|More stories|More Seer|Other collections|Other Seer collections)\s*</h\1>.*?</div>', re.S | re.I)
+
+    def replace(found):
+        level = found[1]
+        return f'<div class="sc-footer-links"><h{level}>More stories</h{level}><a href="{DIRECTORY_URL}">All Seer Press series</a></div>'
+
+    footer, count = group.subn(replace, footer)
+    if not count and DIRECTORY_URL not in footer:
+        footer = footer.replace('</footer>', f'<div class="sc-footer-central"><a href="{DIRECTORY_URL}">All Seer Press series</a></div></footer>')
+    return raw[:match.start()] + footer + raw[match.end():]
+
+
+def _remove_directory_route(root):
+    sitemap = root / 'sitemap.xml'
     if sitemap.exists():
-        tree=ET.fromstring(sitemap.read_text(encoding='utf-8'))
-        for child in list(tree):
-            loc=child.find('{'+namespace+'}loc')
-            if loc is not None and loc.text and loc.text.rstrip('/').endswith('/other-series'):tree.remove(child)
-    else:
-        tree=ET.Element('{'+namespace+'}urlset')
-        for p in ROOT.rglob('index.html'):
-            rel=p.parent.relative_to(ROOT).as_posix();route='/' if rel=='.' else '/'+rel+'/'
-            ET.SubElement(ET.SubElement(tree,'{'+namespace+'}url'),'{'+namespace+'}loc').text=host+route
-    ET.register_namespace('',namespace)
-    ET.SubElement(ET.SubElement(tree,'{'+namespace+'}url'),'{'+namespace+'}loc').text=host+'/other-series/'
-    write(sitemap,'<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(tree,encoding='unicode')+'\n')
-    routes=ROOT/'routes.json'
+        tree = ET.fromstring(sitemap.read_text(encoding='utf-8'))
+        changed = False
+        for item in list(tree):
+            location = next((node for node in item if node.tag.endswith('loc')), None)
+            if location is not None and urlsplit(location.text or '').path.rstrip('/') == '/other-series':
+                tree.remove(item)
+                changed = True
+        if changed:
+            ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
+            write(sitemap, '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(tree, encoding='unicode') + '\n')
+    routes = root / 'routes.json'
     if routes.exists():
-        values=json.loads(routes.read_text())
-        if '/other-series/' not in values:values.append('/other-series/');write(routes,json.dumps(values,indent=2)+'\n')
-    from family_navigation import update_family_navigation
-    update_family_navigation(ROOT)
-    print(current['name']+': updated '+str(len(pages))+' pages; five other collections on home/book pages and full directory.')
+        values = json.loads(routes.read_text(encoding='utf-8'))
+        if isinstance(values, list):
+            cleaned = [route for route in values if not isinstance(route, str) or route.rstrip('/') != '/other-series']
+            if cleaned != values:
+                write(routes, json.dumps(cleaned, indent=2) + '\n')
+    settings = root / 'staticwebapp.config.json'
+    if settings.exists():
+        data = json.loads(settings.read_text(encoding='utf-8'))
+        old = data.get('routes', [])
+        desired = [{'route': route, 'redirect': DIRECTORY_URL, 'statusCode': 301} for route in ['/other-series', '/other-series/']]
+        new = [item for item in old if item.get('route', '').rstrip('/') != '/other-series'] + desired
+        if new != old:
+            data['routes'] = new
+            write(settings, json.dumps(data, indent=2) + '\n')
 
-if __name__=='__main__':update()
+
+def update(root=None):
+    root = Path(root) if root else Path(__file__).resolve().parents[1]
+    config_path = root / 'data/seer-discovery.json'
+    if not config_path.exists():
+        raise FileNotFoundError('Shared discovery requires ' + str(config_path))
+    config = json.loads(config_path.read_text(encoding='utf-8'))
+    preview = render_promotion(root, config)
+    css = '/assets/seer-collections/collections.css'
+    version = hashlib.sha256((root / css.lstrip('/')).read_bytes()).hexdigest()[:12]
+    css_tag = f'<link rel="stylesheet" data-seer-collections href="{css}?v={version}">'
+    processed = promoted = 0
+    for directory, folders, names in os.walk(root):
+        folders[:] = [name for name in folders if not name.startswith('.') and name not in {'__pycache__', 'node_modules'}]
+        for name in names:
+            if not name.endswith('.html'):
+                continue
+            path = Path(directory) / name
+            relative = path.relative_to(root).as_posix()
+            if relative == 'other-series/index.html':
+                continue
+            original = path.read_text(encoding='utf-8')
+            # Plain redirect pages have no site header and carry no discovery section.
+            if not re.search(r'<header\b[^>]*\bclass=["\'][^"\']*(?:site-header|masthead)', original):
+                continue
+            had_preview = bool(MARKERS.search(original))
+            raw = MARKERS.sub('', original)
+            raw = re.sub(r'<link\b[^>]*data-seer-collections[^>]*>', '', raw)
+
+            def legacy_section(found):
+                nonlocal had_preview
+                block = found[0]
+                is_old = 'sc-preview' in block or ('collection-grid' in block and 'More from Seer Press' in block) or (re.search(r'cross-grid|series-grid', block) and len(set(re.findall(r'https://[a-z]+\.i4seer\.com/', block))) >= 2)
+                if is_old:
+                    had_preview = True
+                    return ''
+                return block
+
+            raw = re.sub(r'<section\b[^>]*>.*?</section>', legacy_section, raw, flags=re.S)
+            raw, asides = re.subn(r'<aside\b[^>]*class="more-series"[^>]*>.*?</aside>', '', raw, flags=re.S)
+            had_preview = had_preview or bool(asides)
+            is_book = relative.startswith('books/') and relative.count('/') >= 2 and relative.endswith('/index.html')
+            show = had_preview or relative == 'index.html' or is_book or config.get('placement') == 'all'
+            if show and '</main>' in raw:
+                raw = raw.replace('</main>', preview + '</main>', 1)
+                promoted += 1
+            raw = _footer(raw)
+            if show or '<footer' in raw:
+                raw = raw.replace('</head>', css_tag + '</head>', 1)
+            write(path, raw)
+            processed += 1
+    write(root / 'other-series/index.html', directory_redirect())
+    _remove_directory_route(root)
+    # The six original generators rely on this existing helper to restore their bar.
+    family = root / 'scripts/family_navigation.py'
+    if family.is_file():
+        spec = importlib.util.spec_from_file_location('_local_seer_family', family)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.update_family_navigation(root)
+    print(f'{root.name}: {promoted} shared collages, {processed} pages; directory and footer links use i4Seer.')
+
+
+if __name__ == '__main__':
+    update()

@@ -1,9 +1,14 @@
-# Shared collection discovery
+# Shared collection discovery — December 15, 2026
 
-All six Seer Press collections share the same image-card feature. This site shows the other five collections, excluding itself. Home and individual book pages carry the compact cards; `/other-series/` provides a full grid with descriptions and audience labels. Every footer links to the other five websites and the local full grid. Existing cross-series sections are replaced.
+The “More stories from B. Carter” section uses one publisher-hosted cover collage and a link to the complete directory at `https://i4seer.com/series/`. Both the image and button open that directory in the same tab. Site themes and top navigation remain local.
 
-The feature uses local assets and static HTML, with a separate namespaced stylesheet that matches this site’s palette. No carousel, remote image dependency, or JavaScript requirement. Site-specific content and maps remain intact.
+- Desktop image: `https://i4seer.com/images/series/collections-collage.webp`
+- Phone image: `https://i4seer.com/images/series/collections-collage-mobile.webp`
+- Images are generated from every entry in `C:/SEERWEB/data/series.json`.
+- Footer discovery links use the same central directory; `/other-series/` is a noindex redirect for old bookmarks, excluded from sitemaps.
 
-Run `python scripts/update_collections.py` to refresh this site from `data/seer-collections.json`. Where `scripts/build_site.py` exists, it runs that refresh automatically. To update every local series site from the shared publisher registry, run `python C:/SEERWEB/scripts/sync_collection_sites.py`.
+Add or refresh a collection on SEERWEB, run `python scripts/build_site.py` and `python scripts/verify_site.py`, then deploy the hub. Existing series sites automatically request the updated collage after image caches refresh. No sibling-site refresh is required just to add a collection to the collage. Deploy the hub first for the initial rollout, then the series sites.
 
-Shared feature source: C:/SEERWEB/scripts/collection_feature.py and C:/SEERWEB/assets/collection-feature.css. Artwork and approved site addresses come from C:/SEERWEB/data/series.json. Images use content-versioned URLs. CNAME and hosting configuration are preserved. This local refresh does not deploy the sites.
+`python scripts/update_collections.py` refreshes a series site's installed section and redirects. Native builders run it automatically. The local `data/seer-discovery.json` supplies the theme and placement; older collection snapshots and image-card assets are retained for compatibility with artwork tools and are no longer used for discovery. The feature works without JavaScript; if the remote image is unavailable, its text button and image alt text still link to the directory.
+
+The all-series navigation bar at the top is separate. Adding a link there still requires updating its local navigation data/templates. These changes do not publish a website or modify Git, GitHub or DNS.
