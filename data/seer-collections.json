@@ -80,32 +80,6 @@
       "cover_title": "Don’t Go into the Swamp"
     },
     {
-      "slug": "seer-warns",
-      "name": "Seer Warns",
-      "category": "Adult literary horror",
-      "audience": "Adult",
-      "tagline": "You were warned.",
-      "description": "In Harmon, a stranger sits down across from ordinary people and calmly tells them the shape of what is coming. They believe the warning. They make the choice anyway. Each novel stands alone; the town, its people, and the consequences connect them.",
-      "readerHook": "For readers who want character-driven dread, small-town secrets, and difficult choices.",
-      "highlights": [
-        "Standalone novels",
-        "One shared town",
-        "Human consequences"
-      ],
-      "image": "/assets/seer-collections/seer-warns-20261026.webp",
-      "website": "https://warns.i4seer.com/",
-      "cta": "Enter Harmon",
-      "press": "/press/#seer-warns",
-      "alt": "Two plates and an unfinished document on a dark kitchen table, from The Good Father cover artwork",
-      "width": 1755,
-      "height": 896,
-      "host": "warns.i4seer.com",
-      "cover": "/assets/seer-collections/covers/seer-warns.webp",
-      "cover_width": 400,
-      "cover_height": 640,
-      "cover_title": "The Good Father"
-    },
-    {
       "slug": "seer-fairies",
       "name": "Seer Fairies",
       "category": "Dark fae horror",
@@ -156,6 +130,32 @@
       "cover_width": 400,
       "cover_height": 640,
       "cover_title": "The River Run"
+    },
+    {
+      "slug": "seer-warns",
+      "name": "Seer Warns",
+      "category": "Adult literary horror",
+      "audience": "Adult",
+      "tagline": "You were warned.",
+      "description": "In Harmon, a stranger sits down across from ordinary people and calmly tells them the shape of what is coming. They believe the warning. They make the choice anyway. Each novel stands alone; the town, its people, and the consequences connect them.",
+      "readerHook": "For readers who want character-driven dread, small-town secrets, and difficult choices.",
+      "highlights": [
+        "Standalone novels",
+        "One shared town",
+        "Human consequences"
+      ],
+      "image": "/assets/seer-collections/seer-warns-20261026.webp",
+      "website": "https://warns.i4seer.com/",
+      "cta": "Enter Harmon",
+      "press": "/press/#seer-warns",
+      "alt": "Two plates and an unfinished document on a dark kitchen table, from The Good Father cover artwork",
+      "width": 1755,
+      "height": 896,
+      "host": "warns.i4seer.com",
+      "cover": "/assets/seer-collections/covers/seer-warns.webp",
+      "cover_width": 400,
+      "cover_height": 640,
+      "cover_title": "The Good Father"
     }
   ]
 }

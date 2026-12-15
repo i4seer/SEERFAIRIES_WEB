@@ -12,10 +12,6 @@
     "website": "https://frights.i4seer.com/"
   },
   {
-    "slug": "seer-warns",
-    "website": "https://warns.i4seer.com/"
-  },
-  {
     "slug": "seer-fairies",
     "website": "https://fairies.i4seer.com/"
   },
@@ -24,11 +20,15 @@
     "website": "https://stories.i4seer.com/"
   },
   {
-    "slug": "let-it-in",
-    "website": "https://letitin.i4seer.com/"
+    "slug": "seer-warns",
+    "website": "https://warns.i4seer.com/"
   },
   {
     "slug": "seer-after-dark",
     "website": "https://afterdark.i4seer.com/"
+  },
+  {
+    "slug": "let-it-in",
+    "website": "https://letitin.i4seer.com/"
   }
 ]
