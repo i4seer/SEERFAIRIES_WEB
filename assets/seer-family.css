@@ -15,4 +15,4 @@
 .sp-family-nav .sp-family-menu a{display:flex;min-height:44px;padding:8px 14px;border-bottom:0;border-left:2px solid transparent}
 .sp-family-nav .sp-family-menu a[aria-current]{border-left-color:#d3b47b;background:#ffffff0b}
 .sp-family-nav a:focus-visible,.sp-family-nav summary:focus-visible{outline:2px solid #f6d99d;outline-offset:-3px}
-@media(max-width:760px){.sp-family-nav .sp-family-inner{width:calc(100% - 32px);gap:16px}.sp-family-nav .sp-family-links{display:none}.sp-family-nav .sp-family-mobile{display:block}}
+@media(max-width:850px){.sp-family-nav .sp-family-inner{width:calc(100% - 32px);gap:16px}.sp-family-nav .sp-family-links{display:none}.sp-family-nav .sp-family-mobile{display:block}}

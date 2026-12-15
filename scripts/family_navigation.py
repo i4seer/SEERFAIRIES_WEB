@@ -30,7 +30,7 @@ def update_family_navigation(root):
         collections = json.loads(navigation_registry.read_text(encoding='utf-8'))
     names = {'seer-worlds': 'Worlds', 'journey': 'Journey', 'seer-frights': 'Frights',
              'seer-warns': 'Warns', 'seer-fairies': 'Fairies', 'seer-stories': 'Stories',
-             'let-it-in': 'Let It In'}
+             'let-it-in': 'Let It In', 'seer-after-dark': 'After Dark'}
     escape = lambda value: html.escape(str(value), quote=True)
     links = ''.join('<a href="' + escape(item['website']) + '"' +
                     (' aria-current="true"' if item['slug'] == current else '') +
