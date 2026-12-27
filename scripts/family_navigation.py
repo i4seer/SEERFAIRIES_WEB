@@ -42,7 +42,7 @@ def update_family_navigation(root):
         '<details class="sp-family-mobile"><summary>Collections</summary><div class="sp-family-menu">' + \
         links + '</div></details></div></nav>' + END
     css = '/assets/seer-family.css'
-    css += '?v=' + hashlib.sha256((root / css.lstrip('/')).read_bytes()).hexdigest()[:12]
+    css += '?v=' + hashlib.sha256((root / css.lstrip('/')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:12]
     css_tag = f'<link rel="stylesheet" data-seer-family href="{css}">'
     family_hosts = {urlsplit(item['website']).hostname for item in collections} | {'i4seer.com', 'www.i4seer.com'}
 

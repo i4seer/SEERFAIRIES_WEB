@@ -6,8 +6,7 @@ import re
 import shutil
 
 from PIL import Image, ImageOps
-from fontTools import subset
-from fontTools.ttLib import TTFont
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,6 +29,8 @@ def refresh_collection_preview(books, book_numbers):
     shutil.copyfile(scene, ROOT / current['image'].lstrip('/'))
     with Image.open(scene) as image:
         current['width'], current['height'] = image.size
+    if selected.get('full_cover') and selected['slug'] == 'the-each-uisge':
+        current['alt'] = 'A black horse stands beside a lamplit dock and rowboat at the misty Carvell Reservoir.'
     if selected['cover'] and current.get('cover'):
         with Image.open(ROOT / selected['cover'].lstrip('/')) as image:
             size = (400, round(image.height * 400 / image.width))
@@ -39,7 +40,82 @@ def refresh_collection_preview(books, book_numbers):
     registry.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
+def _jacket(path, genre):
+    text = path.read_text(encoding='utf-8-sig')
+    parts = re.split(r'^(?:# ([A-Z][A-Z ]*)|([A-Z][A-Z_]*):)[ \t]*', text, flags=re.M)
+    fields = {(parts[i] or parts[i+1]): parts[i+2].strip() for i in range(1,len(parts),3)}
+    mapping = {'FRONT TAGLINE':'TAGLINE','BACK HOOK':'HOOK','BACK KICKER':'SUBHEAD',
+               'BACK BLURB':'BODY','BACK CLOSING':'CLOSING'}
+    missing = [source for source in mapping.values() if not fields.get(source)]
+    if missing:
+        raise ValueError(f'{path}: missing {", ".join(missing)}')
+    return {'BOOK TYPE':genre, **{key:fields[source] for key,source in mapping.items()}}
+
+
 def refresh(source, books, book_numbers=None):
+    if not source.is_dir():
+        raise FileNotFoundError(source)
+    if (source / 'cover-concepts/dark-folklore-designs.json').is_file() and not any(source.glob('book*/kdp-export/*-cover-front.jpg')):
+        return _refresh_legacy(source, books, book_numbers)
+
+    manifest = ROOT / 'data/fairies-artwork.json'
+    data = json.loads(manifest.read_text(encoding='utf-8'))
+    records = {item['number']: item for item in data['books']}
+    inputs = []
+    for book in books:
+        number = book['number']
+        if book_numbers is not None and number not in book_numbers:
+            continue
+        folder = source / f'book{number:02}'
+        front = folder / 'kdp-export' / (book['slug']+'-cover-front.jpg')
+        painting = folder / 'images-print/background.png'
+        jacket = folder / 'images-print/cover-copy.txt'
+        if book_numbers is None and book['status'] != 'published' and not front.exists() and not painting.exists():
+            continue
+        if not front.is_file() or not painting.is_file():
+            raise FileNotFoundError(f'{folder}: expected a KDP front JPEG and images-print/background.png')
+        inputs.append((book, front, painting, jacket, _jacket(jacket,book['copy']['BOOK TYPE'])))
+    for book, front, painting, jacket, copy in inputs:
+        number, slug = book['number'], book['slug']
+        base = ROOT / 'assets/covers' / slug
+        shutil.copyfile(front, base.with_suffix('.jpg'))
+        with Image.open(front) as image:
+            size = [900, round(900 * image.height / image.width)]
+            image.convert('RGB').resize(size,Image.Resampling.LANCZOS).save(base.with_suffix('.webp'),quality=90,method=5)
+        scene_path = ROOT / f'assets/scenes/{slug}.webp'
+        thumb_path = scene_path.with_name(slug+'-thumb.webp')
+        with Image.open(painting) as image:
+            scene = image.convert('RGB')
+            for target, dimensions in ((scene_path,(1600,900)),(thumb_path,(480,300))):
+                ImageOps.fit(scene,dimensions,Image.Resampling.LANCZOS,centering=(.5,.72)).save(target,quality=88,method=5)
+            if number == 1:
+                hero = ImageOps.fit(scene,(1920,1080),Image.Resampling.LANCZOS,centering=(.5,.72))
+                hero.save(ROOT/'assets/hero-crossroads.webp',quality=90,method=5)
+                hero.save(ROOT/'assets/hero-crossroads.png',optimize=True)
+                for alias in ('seer-fairies-20261022.webp','seer-fairies-20261026.webp'):
+                    shutil.copyfile(ROOT/'assets/hero-crossroads.webp', ROOT/'assets/seer-collections'/alias)
+        book.setdefault('setting',book['copy']['BACK KICKER'])
+        book.pop('source_crop',None)
+        book.update(size=size, copy=copy, cover=f'/assets/covers/{slug}.webp',
+                    full_cover=f'/assets/covers/{slug}.jpg', artwork=f'/assets/scenes/{slug}.webp',
+                    artwork_thumb=f'/assets/scenes/{slug}-thumb.webp', copy_kind='approved cover text',
+                    source_copy=jacket.relative_to(source).as_posix(),source_art=front.relative_to(source).as_posix(),
+                    source_art_sha256=fingerprint(front),source_scene=painting.relative_to(source).as_posix())
+        records[number] = {key:book[key] for key in ('number','title','source_art','source_art_sha256','source_scene',
+                                                    'cover','full_cover','artwork','accent')}
+        records[number].update(cover_kind='KDP front cover',source_scene_sha256=fingerprint(painting))
+        print(f'Updated case {number:02}: {book["title"]}',flush=True)
+    refresh_collection_preview(books, {book['number'] for book,*_ in inputs})
+    updated = [records[b['number']] for b in books]
+    if data['books'] != updated:
+        data.update(books=updated, refreshed_on=date.today().isoformat())
+        manifest.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
+    return books
+
+
+def _refresh_legacy(source, books, book_numbers=None):
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
     designs = {b['number']: b for b in json.loads((source / 'cover-concepts/dark-folklore-designs.json').read_text(encoding='utf-8'))}
     covers = ROOT / 'assets/covers'
     scenes = ROOT / 'assets/scenes'
@@ -53,6 +129,8 @@ def refresh(source, books, book_numbers=None):
         if book_numbers is not None and b['number'] not in book_numbers:
             records.append(previous[b['number']])
             continue
+        b.pop('setting', None)
+        b.pop('full_cover', None)
         directory = source / f'book{b["number"]:02}'
         master = directory / 'images-print/background-dark-folklore-master.png'
         if not master.is_file():

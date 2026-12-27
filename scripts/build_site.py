@@ -1,6 +1,6 @@
 """Build the independent Seer Fairies static website. Standard library only.
 Run from any directory: python scripts/build_site.py
-Optional --source C:/SEERFAIRIES refreshes Dark Folklore covers, scenes and jacket text (Pillow and fonttools required).
+Use --source to refresh KDP covers, print paintings and jacket text from C:/SeerPress/SEERFAIRIES (requires Pillow).
 """
 from pathlib import Path
 from urllib.parse import quote
@@ -8,7 +8,7 @@ import argparse,hashlib,html,json,re,xml.etree.ElementTree as ET
 from datetime import date
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--source',type=Path)
+parser.add_argument('--source',type=Path,nargs='?',const=Path('C:/SeerPress/SEERFAIRIES'),help='Sync artwork from the Seer Press books, optionally specifying another source directory')
 parser.add_argument('--book',type=int,action='append',help='Refresh only this source book number; repeat for multiple books (requires --source)')
 args=parser.parse_args()
 if args.book and not args.source:parser.error('--book requires --source')
@@ -41,15 +41,19 @@ available=[b for b in books if b['available']]
 upcoming=[b for b in books if not b['available']]
 available_groups={key:label for key,label in groups.items() if any(b['group']==key for b in available)}
 def version(path):
-    return path+'?v='+hashlib.sha256((ROOT/path.lstrip('/')).read_bytes()).hexdigest()[:12]
+    file = ROOT/path.lstrip('/')
+    data = file.read_bytes()
+    if file.suffix in {'.css','.js','.svg','.webmanifest'}:
+        data = data.replace(b'\r\n',b'\n')
+    return path+'?v='+hashlib.sha256(data).hexdigest()[:12]
 
 # Finalize nested CSS asset versions before hashing the stylesheet in page HTML.
 css_path=ROOT/'assets/site.css'
 css=css_path.read_text(encoding='utf-8')
 css=re.sub(r"url\(['\"]?(/assets/[^\s'\"()]+)['\"]?\)", lambda m:'url(\"'+version(m[1].split('?')[0])+'\")', css)
 save(css_path,css)
-save(ROOT/'assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="5" fill="#0d1110"/><path d="M20 49V15h25v4H25v11h17v4H25v15" fill="#f5ebd1"/><circle cx="46" cy="47" r="3" fill="#ecad52"/></svg>\n')
-save(ROOT/'site.webmanifest',json.dumps({'name':'Seer Fairies','short_name':'Seer Fairies','start_url':'/','display':'standalone','background_color':'#0d1110','theme_color':'#0d1110','icons':[{'src':'/assets/favicon.svg','sizes':'any','type':'image/svg+xml'}]},indent=2)+'\n')
+save(ROOT/'assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="5" fill="#12221d"/><path d="M20 49V15h25v4H25v11h17v4H25v15" fill="#f6f1e4"/><circle cx="46" cy="47" r="3" fill="#e2b45a"/></svg>\n')
+save(ROOT/'site.webmanifest',json.dumps({'name':'Seer Fairies','short_name':'Seer Fairies','start_url':'/','display':'standalone','background_color':'#12221d','theme_color':'#12221d','icons':[{'src':'/assets/favicon.svg','sizes':'any','type':'image/svg+xml'}]},indent=2)+'\n')
 def paragraphs(text):
     return ''.join('<p>'+e(' '.join(part.splitlines()))+'</p>' for part in re.split(r'\n\s*\n',text.strip()))
 def brand():
@@ -64,8 +68,9 @@ def page(route,title,description,content,active='',image='/assets/hero-crossroad
     social_image=(base+version(image)) if base else version(image)
     structured='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</',r'<\/')+'</script>' if schema else ''
     head=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1714"><title>{e(title)} — Seer Fairies</title><meta name="description" content="{e(description)}"><meta property="og:site_name" content="Seer Fairies"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)} — Seer Fairies"><meta property="og:description" content="{e(description)}"><meta property="og:image" content="{e(social_image)}"><meta name="twitter:card" content="summary_large_image">{canonical}<link rel="icon" href="{version('/assets/favicon.svg')}" type="image/svg+xml"><link rel="manifest" href="{version('/site.webmanifest')}"><link rel="stylesheet" href="{version('/assets/site.css')}">{structured}</head>'''
-    head=head.replace('content="#0b1714"','content="#0d1110"').replace('<link rel="stylesheet"',f'<link rel="preload" as="font" href="{version("/assets/fonts/AlegreyaSC-Black.woff")}" type="font/woff" crossorigin><link rel="stylesheet"')
-    body='<body>' if not case else '<body class="book-detail" style="--case-accent:'+e(case.get('accent','#ecad52'))+';--case-art:url(\''+e(version(case['artwork']))+'\')">'
+    head=head.replace('content="#0b1714"','content="#12221d"').replace('<link rel="stylesheet"',f'<link rel="preload" as="font" href="{version("/assets/fonts/Charter-Bold.woff")}" type="font/woff" crossorigin><link rel="stylesheet"')
+    route_class = route.strip('/').replace('/', '-') or 'home'
+    body=f'<body class="{e(route_class)}-page">' if not case else '<body class="book-detail" style="--case-accent:'+e(case.get('accent','#e2b45a'))+';--case-art:url(\''+e(version(case['artwork']))+'\')">'
     document=head+body+'<a class="skip" href="#main">Skip to content</a>'+header(active)+'<main id="main">'+content+'</main>'+footer()+f'<script src="{version("/assets/site.js")}" defer></script></body></html>\n'
     target=ROOT/'404.html' if route=='/404.html' else ROOT/route.strip('/')/'index.html'
     save(target,document)
@@ -82,20 +87,37 @@ def edition_buttons(b,compact=False):
 def status(b):
     return '<span class="status status-'+e(b['status'])+'">'+e(b['status_label'])+'</span>'
 def card(b,catalog=False):
-    return f'<article class="book-card" style="--case-accent:{e(b.get("accent","#ecad52"))}"><a class="book-art" href="/books/{b["slug"]}/" aria-label="Explore {e(b["title"])}">{cover(b)}</a>{status(b)}<h{2 if catalog else 3}><a href="/books/{b["slug"]}/">{e(b["title"])}</a></h{2 if catalog else 3}><p class="genre-label">{e(book_type(b))}</p><p class="card-tagline">{e(b["copy"]["FRONT TAGLINE"])}</p><a class="text-link" href="/books/{b["slug"]}/">Open the case →</a></article>'
+    return f'<article class="book-card" style="--case-accent:{e(b.get("accent","#e2b45a"))}"><a class="book-art" href="/books/{b["slug"]}/" aria-label="Explore {e(b["title"])}">{cover(b)}</a>{status(b)}<h{2 if catalog else 3}><a href="/books/{b["slug"]}/">{e(b["title"])}</a></h{2 if catalog else 3}><p class="genre-label">{e(book_type(b))}</p><p class="card-tagline">{e(b["copy"]["FRONT TAGLINE"])}</p><a class="text-link" href="/books/{b["slug"]}/">Open the case →</a></article>'
 def available_feature(b):
-    return f'<article class="available-book"><a class="available-art" href="/books/{b["slug"]}/" aria-label="Explore {e(b["title"])}">{cover(b)}</a><div><p class="eyebrow">Case {b["number"]:02} · Available now</p><h3><a href="/books/{b["slug"]}/">{e(b["title"])}</a></h3><p class="available-setting">{e(b["copy"]["BACK KICKER"])}</p><p>{e(b["copy"]["FRONT TAGLINE"])}</p><div class="actions">{edition_buttons(b,True)}</div><a class="text-link" href="/books/{b["slug"]}/">Inside the case →</a></div></article>'
+    route = f'/books/{b["slug"]}/'
+    return (f'<article class="available-book"><a class="available-art" href="{route}">{cover(b)}</a>'
+            f'<p class="eyebrow">Case {b["number"]:02}</p><h3><a href="{route}">{e(b["title"])}</a></h3>'
+            f'<p class="card-tagline">{e(b["copy"]["FRONT TAGLINE"])}</p>'
+            f'<div class="edition-links">{edition_buttons(b,True)}</div></article>')
+
 
 def development_note():
     return '<aside class="development-note" id="in-development" aria-labelledby="development-title"><div class="development-mark" aria-hidden="true">···</div><div><p class="eyebrow">More case files to come</p><h2 id="development-title">More books in development.</h2><p>New creatures, forgotten bargains, and further mysteries are planned. Publication news and new editions will appear here as they become available.</p><a class="text-link" href="/news/">Follow the publication news →</a></div></aside>'
 
-home='''<section class="hero" aria-labelledby="hero-title"><picture class="hero-picture"><img src="'''+version('/assets/hero-crossroads.webp')+'''" width="1920" height="1080" alt="An engraved black horse with one amber eye waits at an autumn crossroads beneath a dark gold sky, from The Púca cover artwork" fetchpriority="high"></picture><div class="shell hero-content"><div class="hero-copy"><p class="eyebrow light">Dark folklore · B. Carter</p><h1 id="hero-title">Every fairy is real.<br><em>The rules were<br>forgotten.</em></h1><p class="lede">Old-world creatures followed their people across the sea. The bargains survived. The people who remembered them did not.</p><div class="actions"><a class="btn btn-gold" href="/books/">Open the case files →</a><a class="btn btn-light" href="/books/">Available now</a></div><p class="hero-footnote">A complete mystery in every book. Begin anywhere.</p></div><p class="hero-source"><span>From the world of Case 01</span>The Púca · Hollow Creek</p></div></section><section class="reader-strip" aria-label="About the collection"><div class="shell"><p><strong>Old folklore. New ground.</strong><span>Forgotten compacts in familiar places.</span></p><p><strong>Every case stands alone.</strong><span>No required reading order.</span></p><p><strong>Follow the field notes.</strong><span>The signs. The rules. The cost.</span></p></div></section>'''
-home+='<section class="section section-white"><div class="shell"><div class="section-top"><div><p class="eyebrow">Available in Kindle &amp; paperback</p><h2>The first signs are here.</h2></div><a class="text-link" href="/books/">All published books →</a></div><div class="available-grid">'+''.join(available_feature(b) for b in available)+'</div></div></section>'
-lanes={'thresholds':'A road, a mine, a boundary someone stopped keeping.','water':'Quiet pools, dangerous shores, and lights beyond the path.','hearth':'An empty bowl. An old barn. A house that remembers.','gifts':'Talent, laughter, beauty—and what they ask in return.'}
-lane_art={'thresholds':books[0],'water':books[2],'hearth':books[13],'gifts':books[4]}
-home+='<section class="section section-dark"><div class="shell editorial"><div><p class="eyebrow">Where the old world waits</p><h2>At the crossroads.<br>Under the water.<br>Inside the house.</h2><p>The fae came with the families who knew their rules. Generations later, the stories have become superstitions. The agreements are still binding.</p><a class="text-link" href="/the-seer/">Meet the compact-keeper →</a></div><nav class="genre-list" aria-label="Browse the case files">'+''.join(f'<a href="/books/{lane_art[key]["slug"]}/"><img src="{version(lane_art[key]["artwork_thumb"])}" width="480" height="300" alt="" loading="lazy" decoding="async"><div><strong>{e(label)}</strong><small>{e(lanes[key])}</small></div><span aria-hidden="true">↗</span></a>' for key,label in available_groups.items())+'</nav></div></section>'
-home+='<section class="section"><div class="shell">'+development_note()+'</div></section>'
-home+='''<section class="section section-white"><div class="shell note-layout"><div><p class="eyebrow">A note from the author</p><blockquote>“I write the kind of books I enjoy — full of wonder, big questions, and just enough answers to keep the pages turning.”</blockquote><p class="signature">B. Carter</p></div><div><h2>Leave the<br>hall light on.</h2><p>A little curiosity. A little unease. And always another story waiting beyond the familiar.</p><a class="text-link" href="/about/">About the author →</a></div></div></section>'''
+featured = next(book for book in available if book['slug']=='the-puca')
+home = f"""<section class="hero" aria-labelledby="hero-title"><picture class="hero-picture">
+<img src="{version('/assets/hero-crossroads.webp')}" width="1920" height="1080" alt="A black horse watches from behind a pasture fence. A bicycle rests beside the wet road into Hollow Creek." fetchpriority="high" decoding="async"></picture>
+<div class="shell hero-content"><div class="hero-copy"><p class="eyebrow light">Seer Fairies &nbsp;·&nbsp; Case 01</p>
+<h1 id="hero-title">{e(featured['title'])}</h1><p class="hero-tagline">{e(featured['copy']['FRONT TAGLINE'])}</p>
+<div class="actions"><a class="btn btn-gold" href="/books/{featured['slug']}/">Open this case &rarr;</a><a class="btn btn-light" href="/books/">All books</a></div></div>
+<p class="hero-location">Hollow Creek, West Virginia</p></div></section>"""
+home += ('<section class="section home-shelf"><div class="shell shelf-layout"><header class="shelf-intro"><p class="eyebrow">B. Carter &middot; Dark folklore</p>'
+         '<h2>The case files</h2><p>Every fairy is real. The rules were forgotten.</p>'
+         '<p>Each book follows a different creature and a complete mystery. Begin anywhere.</p><a class="text-link" href="/books/">Browse the books &rarr;</a></header>'
+         '<div class="available-grid">' + ''.join(available_feature(b) for b in available) + '</div></div></section>')
+home += ('<section class="section section-dark"><div class="shell editorial"><div><p class="eyebrow">The Seer</p><h2>The stories crossed the ocean, too.</h2>'
+         '<p>The fae came with the families who knew their rules. Generations later, the stories have become superstitions. The agreements are still binding.</p>'
+         '<a class="text-link" href="/the-seer/">Meet the compact-keeper &rarr;</a></div><nav class="scene-links" aria-label="Explore the settings">')
+for book in available:
+    place = book.get('setting',book['copy']['BACK KICKER']).split(' • ')[0].title()
+    home += (f'<a href="/books/{book["slug"]}/"><img src="{version(book["artwork_thumb"])}" width="480" height="300" alt="" loading="lazy">'
+             f'<span><small>Case {book["number"]:02}</small>{e(place)}</span></a>')
+home += '</nav></div></section><section class="section"><div class="shell">'+development_note()+'</div></section>'
 page('/','Dark folklore by B. Carter','Explore Seer Fairies: standalone dark folklore mysteries by B. Carter. Ancient fae, forgotten bargains, and a complete case in every book.',home,'home')
 
 catalog=hero('Choose your way in.','Published Seer Fairies books',f'{len(available)} published books, available in Kindle and paperback. Every book follows a complete case, with no required reading order. More books are in development.')
@@ -103,12 +125,15 @@ catalog+='<section class="section"><div class="shell"><div class="catalog-grid">
 page('/books/','Books','Browse published Seer Fairies books, find Kindle and paperback editions, and follow news of more books in development.',catalog,'books')
 
 for b in books:
-    cp=b['copy'];route=f'/books/{b["slug"]}/';art=b['cover'] or b.get('artwork') or '/assets/hero-crossroads.webp'
+    cp=b['copy'];route=f'/books/{b["slug"]}/';art=b.get('full_cover') or b['cover'] or b.get('artwork') or '/assets/hero-crossroads.webp'
     content=hero(b['title'],f'Seer Fairies · Case {b["number"]:02}',book_type(b)+' · By B. Carter',f'<a href="/">Home</a> · <a href="/books/">Books</a> · {e(b["title"])}')
     actions=edition_buttons(b) if b['available'] else '<p class="publication-note">Forthcoming. Publication news and edition links will appear here when this case is available.</p>'
+    image = cover(b,'eager','book-cover')
+    if b.get('full_cover'):
+        image = f'<a class="cover-original" href="{version(b["full_cover"])}" aria-label="View full-size cover of {e(b["title"])}">{image}</a>'
     caption='Current cover artwork · B. Carter' if b['cover'] else 'Source illustration preview · Finished cover forthcoming'
-    content+=f'<section class="section"><div class="shell book-layout"><div class="book-media">{cover(b,"eager","book-cover")}<p class="cover-caption">{caption}</p></div><article class="book-content"><p class="eyebrow">{e(b["status_label"])} · Reads standalone</p><h2 class="book-title">{e(b["title"])}</h2><p class="book-tagline">{e(cp["FRONT TAGLINE"])}</p><div class="actions">{actions}<a class="text-link" href="/books/">All case files →</a></div><section class="story-panel" aria-labelledby="story-title"><h3 id="story-title">'+('Inside the case' if b['cover'] else 'Case overview')+f'</h3><p class="eyebrow">{e(cp["BACK KICKER"])}</p><div class="story-hook">'+''.join('<p>'+e(line)+'</p>' for line in cp['BACK HOOK'].splitlines() if line.strip())+'</div><div class="story-copy">'+paragraphs(cp['BACK BLURB'])+'</div><p class="story-closing">'+e(cp['BACK CLOSING'])+'</p></section>'
-    content+=f'<dl class="book-facts"><div><dt>Folklore</dt><dd>{e(book_type(b))}</dd></div><div><dt>Reading order</dt><dd>A complete standalone case</dd></div><div><dt>Setting</dt><dd>{e(cp["BACK KICKER"])}</dd></div><div><dt>Availability</dt><dd>'+('Kindle &amp; paperback' if b['available'] else 'Forthcoming')+'</dd></div></dl><nav class="book-navigation" aria-label="More cases">'
+    content+=f'<section class="section"><div class="shell book-layout"><div class="book-media">{image}<p class="cover-caption">{caption}</p></div><article class="book-content"><p class="eyebrow">{e(b["status_label"])} · Reads standalone</p><p class="book-tagline">{e(cp["FRONT TAGLINE"])}</p><div class="actions">{actions}<a class="text-link" href="/books/">All case files →</a></div><section class="story-panel" aria-labelledby="story-title"><h2 id="story-title">'+('Inside the case' if b['cover'] else 'Case overview')+f'</h2><p class="eyebrow">{e(cp["BACK KICKER"])}</p><div class="story-hook">'+''.join('<p>'+e(line)+'</p>' for line in cp['BACK HOOK'].splitlines() if line.strip())+'</div><div class="story-copy">'+paragraphs(cp['BACK BLURB'])+'</div><p class="story-closing">'+e(cp['BACK CLOSING'])+'</p></section>'
+    content+=f'<dl class="book-facts"><div><dt>Folklore</dt><dd>{e(book_type(b))}</dd></div><div><dt>Reading order</dt><dd>A complete standalone case</dd></div><div><dt>Setting</dt><dd>{e(b.get("setting",cp["BACK KICKER"]))}</dd></div><div><dt>Availability</dt><dd>'+('Kindle &amp; paperback' if b['available'] else 'Forthcoming')+'</dd></div></dl><nav class="book-navigation" aria-label="More cases">'
     related=[other for other in available if other['group']==b['group'] and other['slug']!=b['slug']][:2]
     content+=''.join(f'<a href="/books/{other["slug"]}/">'+('← ' if i==0 else '')+e(other['title'])+(' →' if i==1 else '')+'</a>' for i,other in enumerate(related))+'</nav></article></div></section>'
     schema={'@context':'https://schema.org','@type':'Book','name':b['title'],'author':{'@type':'Person','name':'B. Carter'},'publisher':{'@type':'Organization','name':'Seer Press'},'inLanguage':'en','description':cp['FRONT TAGLINE'],'genre':'Dark folkloric mystery','url':base+route,'image':base+art,'isPartOf':{'@type':'BookSeries','name':'Seer Fairies'}}
@@ -124,7 +149,8 @@ about+='''<section class="section"><div class="shell about-grid"><article class=
 page('/about/','About','Meet B. Carter and discover Seer Fairies, standalone dark folklore mysteries published by Seer Press.',about,'about')
 
 news=hero('From the edge of the woods.','Seer Fairies · News','Publication updates, new case files, and more to discover.')
-news+=f'<section class="section"><div class="shell"><article class="news-entry"><p class="news-date"><time datetime="{publication["verified"]}">{verified_label}</time> · Publication check</p><h2>{len(available)} cases. Kindle and paperback.</h2><p class="lede">'+e(', '.join(b['title'] for b in available))+' are available in both formats.</p><p>The Amazon series listings confirm three Kindle editions and three paperbacks. The covers and illustrations have been refreshed throughout the collection. More case files are in development.</p><div class="actions">'+''.join(f'<a class="btn btn-outline" href="{e(url)}" target="_blank" rel="noopener">Amazon {label} series</a>' for label,url in [('Kindle',publication['series_links']['kindle']),('paperback',publication['series_links']['paperback'])])+'</div></article>'
+news+='<section class="section"><div class="shell"><article class="news-entry"><p class="news-date"><time datetime="2026-12-27">December 27, 2026</time> · Cover artwork</p><h2>Three cases in paint</h2><p>The Dawson fence, a farmhouse in Dryden, and a dock on Carvell Reservoir appear on the new covers for the first three Seer Fairies books.</p><a class="text-link" href="/books/">See the covers &rarr;</a></article>'
+news+=f'<article class="news-entry"><p class="news-date"><time datetime="{publication["verified"]}">{verified_label}</time> · Publication check</p><h2>{len(available)} cases. Kindle and paperback.</h2><p class="lede">'+e(', '.join(b['title'] for b in available))+' are available in both formats.</p><p>The Amazon series listings confirm three Kindle editions and three paperbacks. The covers and illustrations have been refreshed throughout the collection. More case files are in development.</p><div class="actions">'+''.join(f'<a class="btn btn-outline" href="{e(url)}" target="_blank" rel="noopener">Amazon {label} series</a>' for label,url in [('Kindle',publication['series_links']['kindle']),('paperback',publication['series_links']['paperback'])])+'</div></article>'
 news+='<article class="news-entry"><p class="news-date"><time datetime="2026-10-26">October 26, 2026</time> · Work in progress</p><h2>Next in the case files.</h2><div class="news-progress">'
 for b in books:
     if b['number'] in (4,5):

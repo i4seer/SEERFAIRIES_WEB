@@ -34,7 +34,7 @@ def render_promotion(root, config=None):
 
 
 def directory_redirect():
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Seer Press series</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="{DIRECTORY_URL}"><meta http-equiv="refresh" content="0;url={DIRECTORY_URL}"></head><body><main><h1>All Seer Press series</h1><p><a href="{DIRECTORY_URL}">Explore the full collection at i4Seer</a></p></main></body></html>\n'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Seer Press series</title><meta name="theme-color" content="#12221d"><link rel="stylesheet" href="/assets/site.css"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{DIRECTORY_URL}"><meta http-equiv="refresh" content="0;url={DIRECTORY_URL}"></head><body><main class="lost"><div class="shell"><h1>All Seer Press series</h1><p><a href="{DIRECTORY_URL}">Explore the full collection at i4Seer</a></p></div></main></body></html>\n'''
 
 
 def _footer(raw):
@@ -93,7 +93,7 @@ def update(root=None):
     config = json.loads(config_path.read_text(encoding='utf-8'))
     preview = render_promotion(root, config)
     css = '/assets/seer-collections/collections.css'
-    version = hashlib.sha256((root / css.lstrip('/')).read_bytes()).hexdigest()[:12]
+    version = hashlib.sha256((root / css.lstrip('/')).read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:12]
     css_tag = f'<link rel="stylesheet" data-seer-collections href="{css}?v={version}">'
     processed = promoted = 0
     for directory, folders, names in os.walk(root):

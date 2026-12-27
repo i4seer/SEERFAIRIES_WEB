@@ -1,42 +1,45 @@
 {
   "source": "SEERFAIRIES",
-  "refreshed_on": "2026-11-30",
+  "refreshed_on": "2026-12-27",
   "books": [
     {
       "number": 1,
       "title": "The Púca",
-      "cover_kind": "finished print cover",
-      "source_art": "book01/images-print/cover-front.png",
-      "source_art_sha256": "be6cdde57959717255d9c603969f46767a60e14fe494ad260a3391fd667d27a8",
-      "source_scene": "book01/images-print/background-dark-folklore-master.png",
-      "source_scene_sha256": "ef362a43a2479984b28680c11b096e2b682ab07f96bcd58b5c7bef16ec61c6fd",
+      "source_art": "book01/kdp-export/the-puca-cover-front.jpg",
+      "source_art_sha256": "34e86057055c1b48990dda9dab13c402c314a5d771aa2d76a794a4300d3c090a",
+      "source_scene": "book01/images-print/background.png",
       "cover": "/assets/covers/the-puca.webp",
+      "full_cover": "/assets/covers/the-puca.jpg",
       "artwork": "/assets/scenes/the-puca.webp",
-      "accent": "#ecad52"
+      "accent": "#ecad52",
+      "cover_kind": "KDP front cover",
+      "source_scene_sha256": "36517c3226a3d910969b2eb999658f2ebd7d426cb98f38bd71081e2403073514"
     },
     {
       "number": 2,
       "title": "The Sluagh",
-      "cover_kind": "finished print cover",
-      "source_art": "book02/images-print/cover-front.png",
-      "source_art_sha256": "9813d1a0a2d3cac6d5b76732f922e50c7dfc5fabca3edbb3171aced41a335ecf",
-      "source_scene": "book02/images-print/background-dark-folklore-master.png",
-      "source_scene_sha256": "d73135979a5215862fc9874ed0c2c2d2ba5863c218fd59831643176603cd203c",
+      "source_art": "book02/kdp-export/the-sluagh-cover-front.jpg",
+      "source_art_sha256": "885d2c5b835fe678f47be154bcca9600e9f07485ac322437e7ce86cb8a8d5ef9",
+      "source_scene": "book02/images-print/background.png",
       "cover": "/assets/covers/the-sluagh.webp",
+      "full_cover": "/assets/covers/the-sluagh.jpg",
       "artwork": "/assets/scenes/the-sluagh.webp",
-      "accent": "#b0d3db"
+      "accent": "#b0d3db",
+      "cover_kind": "KDP front cover",
+      "source_scene_sha256": "c0c2b74d2ac7e67366d7df7c5c613e9f0b90a3f1afa80cf85d352ccd215d5dd0"
     },
     {
       "number": 3,
       "title": "The Each-Uisge",
-      "cover_kind": "finished print cover",
-      "source_art": "book03/images-print/cover-front.png",
-      "source_art_sha256": "97215c42f070fd8ca81717dc9195e0aa3f26eca8f8ea336e0a254baf8c7bad64",
-      "source_scene": "book03/images-print/background-dark-folklore-master.png",
-      "source_scene_sha256": "0b989b02cff704eaa339e5bb6a62f30003327e56aeb60a19c892158825ceea91",
+      "source_art": "book03/kdp-export/the-each-uisge-cover-front.jpg",
+      "source_art_sha256": "736426d976d4eff4cdbf7e7cea41ccabced5d4783b1a8973a8a292f30c03fb7e",
+      "source_scene": "book03/images-print/background.png",
       "cover": "/assets/covers/the-each-uisge.webp",
+      "full_cover": "/assets/covers/the-each-uisge.jpg",
       "artwork": "/assets/scenes/the-each-uisge.webp",
-      "accent": "#83d2ca"
+      "accent": "#83d2ca",
+      "cover_kind": "KDP front cover",
+      "source_scene_sha256": "1ba29f3002c12272929bcff242416c563889a9508598572418a6a3c026f3edbb"
     },
     {
       "number": 4,

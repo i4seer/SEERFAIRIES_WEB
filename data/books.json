@@ -6,29 +6,31 @@
     "cover": "/assets/covers/the-puca.webp",
     "size": [
       900,
-      1440
+      1389
     ],
     "copy": {
-      "FRONT TAGLINE": "IT CANNOT LIE. BUT IT KNOWS THE QUESTION ELI REFUSES TO ASK.",
       "BOOK TYPE": "A folkloric mystery",
-      "BACK HOOK": "THREE ROADS MEET.\nTHE BLACK HORSE WAITS.\nEVERY TRUE ANSWER HAS A PRICE.",
-      "BACK KICKER": "HOLLOW CREEK, WEST VIRGINIA • OCTOBER",
-      "BACK BLURB": "Thirteen-year-old Eli Morrow knows every mile around Hollow Creek—until the roads begin folding back to the same crossroads and a black horse with gold eyes starts speaking in his father's voice.\n\nThe Púca cannot lie. It does not need to. It can bend distance, borrow memories, and turn the truth Eli has avoided for two years into an offer he may not survive.\n\nWith Halloween closing in and the old boundary failing, Eli must face the question without letting the Púca choose the answer.",
-      "BACK CLOSING": "The truth is not safe just because it is true."
+      "FRONT TAGLINE": "Never take a ride from something with gold eyes.",
+      "BACK HOOK": "At the foot of the worst hill in Hollow Creek, the wind quit dead.\nAcross the Dawson fence stood a pitch-black horse with eyes as bright as road-sign gold—and when a truck passed, the field was empty.",
+      "BACK KICKER": "THREE STRANDS OF HAIR. ONE DEMAND. BEFORE NOVEMBER.",
+      "BACK BLURB": "At thirteen, navigating a fractured home with Mom holding things together, sister Jess keeping her guard up, and Dad missing Sunday calls from across town is already enough to carry. Then the creature at the crossroads begins returning—first as a goat balanced impossibly on Helen’s fence rail, then as a smiling stranger whose face matches too well.\n\nWith Helen’s warnings and the arrival of a quiet traveler known only as the Seer, the old rules come into focus: hold on through the Púca’s ride, win three hairs from its mane, and claim one demand before November arrives.\n\nBut when the crossroads offers an easy answer to a real wound, what is the cost of taking it?",
+      "BACK CLOSING": "Some roads only open when you refuse the borrowed answer."
     },
     "group": "thresholds",
     "status": "published",
     "kindle": "https://www.amazon.com/dp/B0GX26FQKM",
     "paperback": "https://www.amazon.com/dp/B0GX99BY8F",
-    "source_art": "book01/images-print/cover-front.png",
+    "source_art": "book01/kdp-export/the-puca-cover-front.jpg",
     "source_copy": "book01/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#ecad52",
-    "source_art_sha256": "be6cdde57959717255d9c603969f46767a60e14fe494ad260a3391fd667d27a8",
+    "source_art_sha256": "34e86057055c1b48990dda9dab13c402c314a5d771aa2d76a794a4300d3c090a",
     "artwork": "/assets/scenes/the-puca.webp",
     "artwork_thumb": "/assets/scenes/the-puca-thumb.webp",
-    "source_scene": "book01/images-print/background-dark-folklore-master.png",
-    "publication_verified_on": "2026-11-30"
+    "source_scene": "book01/images-print/background.png",
+    "publication_verified_on": "2026-11-30",
+    "setting": "HOLLOW CREEK, WEST VIRGINIA • OCTOBER",
+    "full_cover": "/assets/covers/the-puca.jpg"
   },
   {
     "number": 2,
@@ -37,29 +39,31 @@
     "cover": "/assets/covers/the-sluagh.webp",
     "size": [
       900,
-      1440
+      1389
     ],
     "copy": {
-      "FRONT TAGLINE": "THE DEAD ARE RIDING THE WEST WIND. THEY KNOW WHICH VOICES WILL OPEN THE DOOR.",
       "BOOK TYPE": "A folkloric mystery",
-      "BACK HOOK": "THE WINDOWS ARE SHUT.\nTHE OLD IRON IS WARM.\nTHE DEAD ARE STILL CALLING.",
-      "BACK KICKER": "DRYDEN, KANSAS • ALL SOULS' DAY",
-      "BACK BLURB": "Fourteen-year-old Cass Whelan is trying to hold together a failing fence, a farm her family can no longer keep, and the memory of the grandmother who taught her how to repair both.\n\nThen a crescent of gray figures crosses the western sky. The Sluagh ride the wet cold, speak in the voices of the dead, and wait for grief to open a window.\n\nWhen Dryden's forgotten cemetery boundary fails, Cass must restore an old closing before the Host takes someone still living. But the voice calling her outside knows exactly what she wishes her grandmother had said.",
-      "BACK CLOSING": "Some voices should be remembered. Some should never be answered."
+      "FRONT TAGLINE": "Shut the west windows. Do not answer what calls in the wind.",
+      "BACK HOOK": "Six months after Helen died, Cass was still mending the north fence in her grandmother’s oversized work jacket.\nThen a dark flock rose over the Kansas wheat ground, smelling of wet peat, heather, and salt—and it wasn’t starlings.",
+      "BACK KICKER": "SIX RULES. OLD IRON. EVERY WEST WINDOW SEALED.",
+      "BACK BLURB": "In Dryden, Kansas, the combine is listed for sale and the quiet inside the farmhouse is already heavy enough. When long, silent shapes begin circling the yard at dusk, a traveler known only as the Seer steps off a bus at the Sinclair station with a name from across the northern Atlantic: the Sluagh—the Host.\n\nWith friend Marco and neighbor Agnes, whose salt-ringed journal holds the six rules that keep a house standing, Cass drives iron nails over the frames and tapes every west seam before dark.\n\nBut when the wind tests the house all night—and calls out in Helen’s own voice—holding the threshold means facing what it truly takes to let go.",
+      "BACK CLOSING": "Iron holds the wood. Only the living can hold the ground."
     },
     "group": "thresholds",
     "status": "published",
     "kindle": "https://www.amazon.com/dp/B0GX32J129",
     "paperback": "https://www.amazon.com/dp/B0GXRDKVKZ",
-    "source_art": "book02/images-print/cover-front.png",
+    "source_art": "book02/kdp-export/the-sluagh-cover-front.jpg",
     "source_copy": "book02/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#b0d3db",
-    "source_art_sha256": "9813d1a0a2d3cac6d5b76732f922e50c7dfc5fabca3edbb3171aced41a335ecf",
+    "source_art_sha256": "885d2c5b835fe678f47be154bcca9600e9f07485ac322437e7ce86cb8a8d5ef9",
     "artwork": "/assets/scenes/the-sluagh.webp",
     "artwork_thumb": "/assets/scenes/the-sluagh-thumb.webp",
-    "source_scene": "book02/images-print/background-dark-folklore-master.png",
-    "publication_verified_on": "2026-11-30"
+    "source_scene": "book02/images-print/background.png",
+    "publication_verified_on": "2026-11-30",
+    "setting": "DRYDEN, KANSAS • ALL SOULS' DAY",
+    "full_cover": "/assets/covers/the-sluagh.jpg"
   },
   {
     "number": 3,
@@ -68,29 +72,31 @@
     "cover": "/assets/covers/the-each-uisge.webp",
     "size": [
       900,
-      1440
+      1389
     ],
     "copy": {
-      "FRONT TAGLINE": "A DROWNED FATHER. A BOY WHO KNOWS WHERE. A HORSE THAT WALKS ON WATER.",
       "BOOK TYPE": "An Appalachian folkloric mystery",
-      "BACK HOOK": "THE HORSE WALKS ON WATER.\nTHE BOY KNOWS WHERE HER FATHER LIES.\nBOTH ARE THE SAME CREATURE.",
-      "BACK KICKER": "CARVELL RESERVOIR, TENNESSEE • NOVEMBER 2026",
-      "BACK BLURB": "Thirteen-year-old Wren Calloway rows over the place her father drowned, waiting for the reservoir to give him back.\n\nThen a black horse appears on the water, and a new boy named Evan offers the exact location of her father's body. The price is only that Wren follow him into the lake.\n\nAs old iron warms and another victim vanishes, Wren discovers the creature beneath Carvell feeds on longing before it ever touches skin. To stop it, she must restore a forgotten barrier across a drowned town—and refuse the one answer she wants most.",
-      "BACK CLOSING": "Some things in deep water know exactly what to offer."
+      "FRONT TAGLINE": "Once your hand touches its hide, the water never lets go.",
+      "BACK HOOK": "At 5:34 every November morning, twenty-eight oar strokes past the sunken church steeple, the reservoir is a hundred and eighty feet deep.\nThen the water drops three inches—and something rises to the dock.",
+      "BACK KICKER": "NEVER TOUCH THE HIDE. NEVER STEP TOWARD THE WATER.",
+      "BACK BLURB": "Two years after the search divers brought back only a tackle box and one boot, rowing out in Dad’s twelve-pocket fishing vest is the closest thing to visiting a grave. But as Carvell Reservoir falls, a sleek, dripping horse appears beside Liam’s marina—followed by a quiet stranger on the dock who knows exactly what people wish the lake would give back.\n\nWhen the traveler known as the Seer arrives with old logbooks and a name out of Highland folklore—the Each-Uisge—the rules turn lethal: one touch seals skin to hide, and the water horse drags everything it catches straight to the bottom.\n\nWith twelve iron nails, hand-forged hooks, and one dawn chance on the dock, breaking its hold means letting go of what the lake can never return.",
+      "BACK CLOSING": "Old iron breaks the grip. Only the truth brings you back to land."
     },
     "group": "water",
     "status": "published",
     "kindle": "https://www.amazon.com/dp/B0GXPRNX8H",
     "paperback": "https://www.amazon.com/dp/B0GXRF82H8",
-    "source_art": "book03/images-print/cover-front.png",
+    "source_art": "book03/kdp-export/the-each-uisge-cover-front.jpg",
     "source_copy": "book03/images-print/cover-copy.txt",
     "copy_kind": "approved cover text",
     "accent": "#83d2ca",
-    "source_art_sha256": "97215c42f070fd8ca81717dc9195e0aa3f26eca8f8ea336e0a254baf8c7bad64",
+    "source_art_sha256": "736426d976d4eff4cdbf7e7cea41ccabced5d4783b1a8973a8a292f30c03fb7e",
     "artwork": "/assets/scenes/the-each-uisge.webp",
     "artwork_thumb": "/assets/scenes/the-each-uisge-thumb.webp",
-    "source_scene": "book03/images-print/background-dark-folklore-master.png",
-    "publication_verified_on": "2026-11-30"
+    "source_scene": "book03/images-print/background.png",
+    "publication_verified_on": "2026-11-30",
+    "setting": "CARVELL RESERVOIR, TENNESSEE • NOVEMBER 2026",
+    "full_cover": "/assets/covers/the-each-uisge.jpg"
   },
   {
     "number": 4,
