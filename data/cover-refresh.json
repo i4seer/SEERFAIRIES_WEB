@@ -1,0 +1,249 @@
+{
+  "refreshed_at": "2026-12-29T10:07:37.108300-05:00",
+  "source": "C:\\SeerPress\\SEERFAIRIES",
+  "series": "seer-fairies",
+  "updated_books": [
+    1,
+    2,
+    3
+  ],
+  "retained_books_without_new_exports": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "assets": [
+    {
+      "book": 3,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\kdp-export\\the-each-uisge-cover-front.jpg",
+      "source_sha256": "eee052deb20bb627b80a1597ab42b232b74173e15236e8bcb008107b73e5004d",
+      "asset": "assets/covers/the-each-uisge.jpg",
+      "sha256": "eee052deb20bb627b80a1597ab42b232b74173e15236e8bcb008107b73e5004d",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\kdp-export\\the-each-uisge-cover-front.jpg",
+      "source_sha256": "eee052deb20bb627b80a1597ab42b232b74173e15236e8bcb008107b73e5004d",
+      "asset": "assets/covers/the-each-uisge.webp",
+      "sha256": "0fa0dfcff2a4841fe6c1dbe5ead510400310816275b978cbd172e1087b0d8162",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book01\\kdp-export\\the-puca-cover-front.jpg",
+      "source_sha256": "1461fec092bbb4091b93a5d391d30f94c32b67d7a5572199478d19fe31fe1121",
+      "asset": "assets/covers/the-puca.jpg",
+      "sha256": "1461fec092bbb4091b93a5d391d30f94c32b67d7a5572199478d19fe31fe1121",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book01\\kdp-export\\the-puca-cover-front.jpg",
+      "source_sha256": "1461fec092bbb4091b93a5d391d30f94c32b67d7a5572199478d19fe31fe1121",
+      "asset": "assets/covers/the-puca.webp",
+      "sha256": "ef1c9fd2b5de69421cdbff8d2a389da852ec96939e3ba0913253a4aed7cafa6e",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book02\\kdp-export\\the-sluagh-cover-front.jpg",
+      "source_sha256": "02b2d0c39f8b4ac4355d13824a86659f6d63478c43f1326ef0c12796ed58bc06",
+      "asset": "assets/covers/the-sluagh.jpg",
+      "sha256": "02b2d0c39f8b4ac4355d13824a86659f6d63478c43f1326ef0c12796ed58bc06",
+      "size": [
+        1600,
+        2470
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book02\\kdp-export\\the-sluagh-cover-front.jpg",
+      "source_sha256": "02b2d0c39f8b4ac4355d13824a86659f6d63478c43f1326ef0c12796ed58bc06",
+      "asset": "assets/covers/the-sluagh.webp",
+      "sha256": "21c4c49720d17ad799eaeb096969ec90d1e98aa49eaf993f9e37c962bed5182b",
+      "size": [
+        900,
+        1389
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book01\\images-print\\background.png",
+      "source_sha256": "36517c3226a3d910969b2eb999658f2ebd7d426cb98f38bd71081e2403073514",
+      "asset": "assets/hero-crossroads.png",
+      "sha256": "97bfd9c62051babfbc8cca205e04b02920fbaa5ea5aaf6d1fd7ea98209bd5383",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book01\\images-print\\background.png",
+      "source_sha256": "36517c3226a3d910969b2eb999658f2ebd7d426cb98f38bd71081e2403073514",
+      "asset": "assets/hero-crossroads.webp",
+      "sha256": "aca871385dd7307e4656f287714d9292d37c8512beee2c8c31cebb2845703c92",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\images-print\\background.png",
+      "source_sha256": "1ba29f3002c12272929bcff242416c563889a9508598572418a6a3c026f3edbb",
+      "asset": "assets/scenes/the-each-uisge-thumb.webp",
+      "sha256": "87247e555b38c3ac42b497799b30da977dd02658f3a47618f616cb678c112985",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\images-print\\background.png",
+      "source_sha256": "1ba29f3002c12272929bcff242416c563889a9508598572418a6a3c026f3edbb",
+      "asset": "assets/scenes/the-each-uisge.webp",
+      "sha256": "d7675c67e22bb96f7d84bb29be72f16da0e49cda07fa0f2afd61df8d022aae33",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book01\\images-print\\background.png",
+      "source_sha256": "36517c3226a3d910969b2eb999658f2ebd7d426cb98f38bd71081e2403073514",
+      "asset": "assets/scenes/the-puca-thumb.webp",
+      "sha256": "cf6967d2099c75dc809ced97159d8858c43a051034edc342bedb5fca246f2c91",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "book": 1,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book01\\images-print\\background.png",
+      "source_sha256": "36517c3226a3d910969b2eb999658f2ebd7d426cb98f38bd71081e2403073514",
+      "asset": "assets/scenes/the-puca.webp",
+      "sha256": "dc6567ba306903ad15ea4cdf8d15100ed309afbf2a8a6c1f6cb10a6c203617c2",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book02\\images-print\\background.png",
+      "source_sha256": "46dba936f2a92db815fbdcb47b92002c9a7bcb2c60ff940360039ba3e2dc550b",
+      "asset": "assets/scenes/the-sluagh-thumb.webp",
+      "sha256": "2ddf69ff13cf96fac1082b4cfe8ae9a5ab30f4e780fedd0681eebd97c4ddb65b",
+      "size": [
+        480,
+        300
+      ]
+    },
+    {
+      "book": 2,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book02\\images-print\\background.png",
+      "source_sha256": "46dba936f2a92db815fbdcb47b92002c9a7bcb2c60ff940360039ba3e2dc550b",
+      "asset": "assets/scenes/the-sluagh.webp",
+      "sha256": "2ccbff29b7916ab45b2fe5c7f66642e919213d7e4a9d388a6d004b15196331c0",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "cover",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\kdp-export\\the-each-uisge-cover-front.jpg",
+      "source_sha256": "eee052deb20bb627b80a1597ab42b232b74173e15236e8bcb008107b73e5004d",
+      "asset": "assets/seer-collections/covers/seer-fairies.webp",
+      "sha256": "a60e8b267e059bacfba012ec2cd21f642f9268dab626fe9b307121d02bcefe91",
+      "size": [
+        400,
+        617
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\images-print\\background.png",
+      "source_sha256": "1ba29f3002c12272929bcff242416c563889a9508598572418a6a3c026f3edbb",
+      "asset": "assets/seer-collections/seer-fairies-20261022.webp",
+      "sha256": "d7c0833735b18ce75ecfd7ca34f7a88e7db581e42585994cbe05d265f7fa0fed",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\images-print\\background.png",
+      "source_sha256": "1ba29f3002c12272929bcff242416c563889a9508598572418a6a3c026f3edbb",
+      "asset": "assets/seer-collections/seer-fairies-20261026.webp",
+      "sha256": "d7c0833735b18ce75ecfd7ca34f7a88e7db581e42585994cbe05d265f7fa0fed",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "book": 3,
+      "kind": "scene",
+      "source": "C:\\SeerPress\\SEERFAIRIES\\book03\\images-print\\background.png",
+      "source_sha256": "1ba29f3002c12272929bcff242416c563889a9508598572418a6a3c026f3edbb",
+      "asset": "assets/seer-collections/seer-fairies-20261031.webp",
+      "sha256": "d7675c67e22bb96f7d84bb29be72f16da0e49cda07fa0f2afd61df8d022aae33",
+      "size": [
+        1600,
+        900
+      ]
+    }
+  ]
+}

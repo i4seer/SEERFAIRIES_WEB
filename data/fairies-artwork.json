@@ -1,12 +1,12 @@
 {
-  "source": "SEERFAIRIES",
+  "source": "C:\\SeerPress\\SEERFAIRIES",
   "refreshed_on": "2026-12-27",
   "books": [
     {
       "number": 1,
       "title": "The Púca",
       "source_art": "book01/kdp-export/the-puca-cover-front.jpg",
-      "source_art_sha256": "34e86057055c1b48990dda9dab13c402c314a5d771aa2d76a794a4300d3c090a",
+      "source_art_sha256": "1461fec092bbb4091b93a5d391d30f94c32b67d7a5572199478d19fe31fe1121",
       "source_scene": "book01/images-print/background.png",
       "cover": "/assets/covers/the-puca.webp",
       "full_cover": "/assets/covers/the-puca.jpg",
@@ -19,20 +19,20 @@
       "number": 2,
       "title": "The Sluagh",
       "source_art": "book02/kdp-export/the-sluagh-cover-front.jpg",
-      "source_art_sha256": "885d2c5b835fe678f47be154bcca9600e9f07485ac322437e7ce86cb8a8d5ef9",
+      "source_art_sha256": "02b2d0c39f8b4ac4355d13824a86659f6d63478c43f1326ef0c12796ed58bc06",
       "source_scene": "book02/images-print/background.png",
       "cover": "/assets/covers/the-sluagh.webp",
       "full_cover": "/assets/covers/the-sluagh.jpg",
       "artwork": "/assets/scenes/the-sluagh.webp",
       "accent": "#b0d3db",
       "cover_kind": "KDP front cover",
-      "source_scene_sha256": "c0c2b74d2ac7e67366d7df7c5c613e9f0b90a3f1afa80cf85d352ccd215d5dd0"
+      "source_scene_sha256": "46dba936f2a92db815fbdcb47b92002c9a7bcb2c60ff940360039ba3e2dc550b"
     },
     {
       "number": 3,
       "title": "The Each-Uisge",
       "source_art": "book03/kdp-export/the-each-uisge-cover-front.jpg",
-      "source_art_sha256": "736426d976d4eff4cdbf7e7cea41ccabced5d4783b1a8973a8a292f30c03fb7e",
+      "source_art_sha256": "eee052deb20bb627b80a1597ab42b232b74173e15236e8bcb008107b73e5004d",
       "source_scene": "book03/images-print/background.png",
       "cover": "/assets/covers/the-each-uisge.webp",
       "full_cover": "/assets/covers/the-each-uisge.jpg",

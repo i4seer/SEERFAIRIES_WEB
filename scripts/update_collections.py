@@ -27,10 +27,19 @@ def write(path, value):
         path.write_text(value, encoding='utf-8', newline='\n')
 
 
+def collage_urls(config):
+    revision = str(config.get('collage_revision', ''))
+    if revision and not re.fullmatch(r'[0-9a-f]{12}', revision):
+        raise ValueError('Invalid publisher collage revision')
+    suffix = '?v=' + revision if revision else ''
+    return DESKTOP_IMAGE + suffix, PHONE_IMAGE + suffix
+
+
 def render_promotion(root, config=None):
     root = Path(root)
     config = config or json.loads((root / 'data/seer-discovery.json').read_text(encoding='utf-8'))
-    return START + f'''<section class="seer-discovery sc-collage sc-theme-{e(config['current'])}" aria-labelledby="sc-discovery-title"><div class="sc-shell"><div class="sc-collage-copy"><p class="sc-eyebrow">The Seer Press collection</p><h2 class="sc-heading" id="sc-discovery-title">More stories from B. Carter</h2><p class="sc-intro">Explore the full collection of worlds, adventures, mysteries and darker stories at i4Seer.</p><a class="sc-all" href="{DIRECTORY_URL}">Explore all Seer Press series</a></div><a class="sc-collage-link" href="{DIRECTORY_URL}" aria-label="Explore all Seer Press series"><picture><source media="(max-width:560px)" srcset="{PHONE_IMAGE}"><img src="{DESKTOP_IMAGE}" width="1600" alt="Explore the Seer Press series by B. Carter" loading="lazy" decoding="async"></picture></a></div></section>''' + END
+    desktop_image, phone_image = collage_urls(config)
+    return START + f'''<section class="seer-discovery sc-collage sc-theme-{e(config['current'])}" aria-labelledby="sc-discovery-title"><div class="sc-shell"><div class="sc-collage-copy"><p class="sc-eyebrow">The Seer Press collection</p><h2 class="sc-heading" id="sc-discovery-title">More stories from B. Carter</h2><p class="sc-intro">Explore the full collection of worlds, adventures, mysteries and darker stories at i4Seer.</p><a class="sc-all" href="{DIRECTORY_URL}">Explore all Seer Press series</a></div><a class="sc-collage-link" href="{DIRECTORY_URL}" aria-label="Explore all Seer Press series"><picture><source media="(max-width:560px)" srcset="{phone_image}"><img src="{desktop_image}" width="1600" alt="Explore the Seer Press series by B. Carter" loading="lazy" decoding="async"></picture></a></div></section>''' + END
 
 
 def directory_redirect():

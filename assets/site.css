@@ -102,8 +102,8 @@ body .sp-family-nav .sp-family-home,body .sp-family-nav a[aria-current] {color:#
 .book-detail .subhero h1 {text-transform:uppercase;letter-spacing:.055em}
 .subhero .lede,.lost p:not(.eyebrow) {line-height:1.5;max-width:59ch;margin-bottom:0}
 .crumbs {font:.8rem/1.3 var(--sans);margin-bottom:18px;color:#e0e6dd}
-.books-page,.news-page {--page-art:url("/assets/scenes/the-sluagh.webp?v=ee7a91447612")}
-.about-page,.contact-page {--page-art:url("/assets/scenes/the-each-uisge.webp?v=7fd79b856c54")}
+.books-page,.news-page {--page-art:url("/assets/scenes/the-sluagh.webp?v=2ccbff29b791")}
+.about-page,.contact-page {--page-art:url("/assets/scenes/the-each-uisge.webp?v=d7675c67e22b")}
 .lost {min-height:55vh;display:grid;align-items:center}
 .lost .actions {margin-top:22px}
 .book-layout {display:grid;grid-template-columns:minmax(190px,31%) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}

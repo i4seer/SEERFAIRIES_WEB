@@ -3,5 +3,6 @@
   "name": "Seer Fairies",
   "placement": "home-and-books",
   "directory": "https://i4seer.com/series/",
-  "image_source": "Publisher-hosted stable image URLs; do not copy collage images into this site."
+  "image_source": "Publisher-hosted stable filenames; collage_revision refreshes cached image requests.",
+  "collage_revision": "6af05bf5e486"
 }
