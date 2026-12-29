@@ -1,0 +1,25 @@
+{
+  "source": "https://i4seer.com/about/#author",
+  "page": "about/index.html",
+  "section_id": "author",
+  "heading_id": "about-author-title",
+  "eyebrow": "In the author’s words",
+  "name": "B. Carter",
+  "paragraphs": [
+    "I write the kind of books I enjoy — full of wonder, big questions, and just enough answers to keep the pages turning.",
+    "When I’m not writing, I’m usually reading, walking, or staring at the sky, letting a new idea take shape.",
+    "I live with too many books, not enough shelves, and a strong policy of leaving the hall light on.",
+    "Thanks for joining the journey. There’s always more to see."
+  ],
+  "signature": "B. Carter",
+  "caption": "A little wonder. A little unease. Artwork from Seer Frights.",
+  "image": {
+    "full": "/assets/author-note/the-scarecrows-know-your-name.webp",
+    "small": "/assets/author-note/the-scarecrows-know-your-name-small.webp",
+    "width": 1600,
+    "height": 1178,
+    "alt": "A smiling scarecrow stands in a moonlit cornfield beside a farmhouse with lit windows.",
+    "full_sha256": "d827098fd8bc10d3650727531a6a82266ecdced01549af9a776e300ec195ec1b",
+    "small_sha256": "a37c0a1fe7966b54c9ecfb5e321d902d0ae8602f8515f8e23102ab4023bc3c13"
+  }
+}

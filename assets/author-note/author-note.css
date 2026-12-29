@@ -1,0 +1,26 @@
+@font-face{font-family:"Seer Author Serif";src:url("fonts/EBGaramond-Regular.ttf?v=7c38a6122143") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Seer Author Serif";src:url("fonts/EBGaramond-Italic.ttf?v=fd655accdec1") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Seer Author Serif";src:url("fonts/EBGaramond-SemiBold.ttf?v=ebf827a10298") format("truetype");font-weight:600 800;font-style:normal;font-display:swap}
+section.sp-author{display:block;clear:both;position:relative;width:100%;max-width:none;margin:0;padding:clamp(48px,6.1vw,94px) 0;border:0;background:linear-gradient(115deg,#efe4d0,#f8f5ee 75%);color:#192824;text-align:left;font:400 1.16rem/1.56 "Seer Author Serif",Georgia,serif;letter-spacing:normal;text-transform:none}
+.sp-author,.sp-author *{box-sizing:border-box}
+.sp-author .sp-author-inner{width:min(1392px,calc(100% - clamp(36px,8vw,136px)));max-width:none;margin-inline:auto;padding:0;display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.sp-author .sp-author-figure{min-width:0;width:auto;max-width:none;margin:0;padding:0;border:0;background:none}
+.sp-author .sp-author-figure img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1.12;object-fit:cover;object-position:66% center;border:8px solid #fff9ed;border-radius:0;box-shadow:0 12px 35px #453a261b;margin:0;padding:0}
+.sp-author .sp-author-figure figcaption{display:block;margin:13px 0 0;padding:0;color:#586359;font:400 .7rem/1.5 Arial,Helvetica,sans-serif;letter-spacing:normal;text-transform:none}
+.sp-author .sp-author-note{display:block;position:static;min-width:0;max-width:64ch;width:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;color:#192824;font:inherit}
+.sp-author .sp-author-note p{max-width:none;margin:0;padding:0;color:#192824;font:inherit;letter-spacing:normal;text-transform:none}
+.sp-author .sp-author-note p+p{margin-top:.9em}
+.sp-author .sp-author-note .sp-author-kicker{margin:0;color:#8f402e;font:700 .65rem/1.5 Arial,Helvetica,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.sp-author .sp-author-note h2{margin:10px 0 24px;padding:0;border:0;color:#192824;font:600 clamp(2.7rem,4.7vw,4.8rem)/1.02 "Seer Author Serif",Georgia,serif;letter-spacing:-.035em;text-transform:none}
+.sp-author .sp-author-note .sp-author-lede{font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.35;color:#8f402e}
+.sp-author .sp-author-note .sp-author-signature{margin-top:24px;font-size:2rem;font-style:italic;color:#8f402e}
+section.sp-author-followup>.shell{width:min(1000px,calc(100% - clamp(36px,8vw,136px)));margin-inline:auto}
+section.sp-author-followup .copy,section.sp-author-followup .about-copy,section.sp-author-followup .publisher-card,section.sp-author-followup .prose{max-width:68ch;margin-inline:auto}
+@media(max-width:760px){
+ .sp-author .sp-author-inner{grid-template-columns:1fr;gap:30px}
+ .sp-author .sp-author-figure{max-width:560px}
+ .sp-author .sp-author-figure img{aspect-ratio:1.65;object-position:center 42%}
+ .sp-author .sp-author-note{max-width:62ch}
+ .sp-author .sp-author-note .sp-author-lede{font-size:1.55rem}
+}
+@media(max-width:560px){.sp-author .sp-author-figure img{border-width:5px;aspect-ratio:1.4}}
